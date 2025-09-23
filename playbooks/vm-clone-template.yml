@@ -1,0 +1,179 @@
+---
+- name: VM-Cloning von Template 3082 mit Cloud-Init
+  hosts: localhost
+  gather_facts: false
+
+  # 🏗️ Alle Variablen werden aus inventory/group_vars/all/vms.yml geladen
+      
+
+  tasks:
+    - name: "🗑️ VMs stoppen (falls delete_vms=true)"
+      community.proxmox.proxmox_kvm:
+        api_host: "{{ api_config.api_host }}"
+        api_user: "{{ api_config.api_user }}"
+        api_token_id: "{{ api_config.api_token_id }}"
+        api_token_secret: "{{ token_secret }}"
+        validate_certs: "{{ api_config.validate_certs }}"
+        node: "{{ api_config.node }}"
+        vmid: "{{ item.vmid }}"
+        state: stopped
+        force: true
+      loop: "{{ cloned_vms }}"
+      when: delete_vms | default(false)
+      ignore_errors: true
+
+    - name: "🗑️ VMs löschen (falls delete_vms=true)"
+      community.proxmox.proxmox_kvm:
+        api_host: "{{ api_config.api_host }}"
+        api_user: "{{ api_config.api_user }}"
+        api_token_id: "{{ api_config.api_token_id }}"
+        api_token_secret: "{{ token_secret }}"
+        validate_certs: "{{ api_config.validate_certs }}"
+        node: "{{ api_config.node }}"
+        vmid: "{{ item.vmid }}"
+        state: absent
+      loop: "{{ cloned_vms }}"
+      when: delete_vms | default(false)
+      ignore_errors: true
+
+    - name: "🔍 Debug: Prüfe Template-VM {{ template_vmid }}"
+      community.proxmox.proxmox_kvm:
+        api_host: "{{ api_config.api_host }}"
+        api_user: "{{ api_config.api_user }}"
+        api_token_id: "{{ api_config.api_token_id }}"
+        api_token_secret: "{{ token_secret }}"
+        validate_certs: "{{ api_config.validate_certs }}"
+        node: "{{ api_config.node }}"
+        vmid: "{{ template_vmid }}"
+        state: current
+      register: template_check
+      ignore_errors: true
+
+    - name: "📋 Template-VM Status"
+      debug:
+        var: template_check
+
+    - name: "🔄 VMs von Template {{ template_vmid }} clonen"
+      community.proxmox.proxmox_kvm:
+        # ✅ API-Konfiguration
+        api_host: "{{ api_config.api_host }}"
+        api_user: "{{ api_config.api_user }}"
+        api_token_id: "{{ api_config.api_token_id }}"
+        api_token_secret: "{{ token_secret }}"
+        validate_certs: "{{ api_config.validate_certs }}"
+
+        # Proxmox Node
+        node: "{{ api_config.node }}"
+
+        # Clone-Konfiguration
+        clone: "oel-8.10-pure-templ"
+        full: true
+        name: "{{ item.name }}"
+        description: "{{ item.description }}"
+        tags: "{{ item.tags }}"
+
+        # Hardware-Anpassungen nach dem Cloning
+        memory: "{{ item.memory }}"
+        cores: "{{ item.cores }}"
+
+        # Cloud-Init Konfiguration
+        ciuser: "{{ item.cloud_init.user }}"
+        cipassword: "{{ item.cloud_init.password }}"
+        ipconfig:
+          ipconfig0: "ip={{ item.cloud_init.ip }},gw={{ item.cloud_init.gateway }}"
+        nameservers: ["{{ item.cloud_init.nameserver }}"]
+        sshkeys: "{{ item.cloud_init.ssh_keys | join('\n') if item.cloud_init.ssh_keys else omit }}"
+
+        # VM-Zustand
+        state: present
+        newid: "{{ item.vmid }}"
+        onboot: false
+        protection: false
+        timeout: 600  # 10 Minuten Timeout für VM-Erstellung
+
+      loop: "{{ cloned_vms }}"
+      register: clone_results
+
+    - name: "📊 Cloning-Ergebnisse anzeigen"
+      debug:
+        msg: |
+          VM {{ item.item.name }} (ID: {{ item.item.vmid }}) erfolgreich geclont
+          DNS-Name: {{ item.item.dns_name }}
+          IP-Adresse: {{ item.item.cloud_init.ip }}
+          Speicher: {{ item.item.memory }}MB
+          CPU-Kerne: {{ item.item.cores }}
+      loop: "{{ clone_results.results }}"
+      when: item.changed
+
+    - name: "⚙️ Cloud-Init Konfiguration aktualisieren"
+      community.proxmox.proxmox_kvm:
+        api_host: "{{ api_config.api_host }}"
+        api_user: "{{ api_config.api_user }}"
+        api_token_id: "{{ api_config.api_token_id }}"
+        api_token_secret: "{{ token_secret }}"
+        validate_certs: "{{ api_config.validate_certs }}"
+
+        node: "{{ api_config.node }}"
+        vmid: "{{ item.vmid }}"
+
+        # Cloud-Init Konfiguration explizit setzen
+        ciuser: "{{ item.cloud_init.user }}"
+        cipassword: "{{ item.cloud_init.password }}"
+        ipconfig:
+          ipconfig0: "ip={{ item.cloud_init.ip }},gw={{ item.cloud_init.gateway }}"
+        nameservers: ["{{ item.cloud_init.nameserver }}"]
+        sshkeys: "{{ item.cloud_init.ssh_keys | join('\n') if item.cloud_init.ssh_keys else omit }}"
+
+        state: present
+        update: true
+
+      loop: "{{ cloned_vms }}"
+
+    - name: "🧹 Alte SSH-Keys aus known_hosts entfernen"
+      known_hosts:
+        path: ~/.ssh/known_hosts
+        name: "{{ item.cloud_init.ip | regex_replace('/.*$', '') }}"
+        state: absent
+      loop: "{{ cloned_vms }}"
+      delegate_to: localhost
+      ignore_errors: true
+
+    - name: "🧹 Alte DNS-Namen aus known_hosts entfernen"
+      known_hosts:
+        path: ~/.ssh/known_hosts
+        name: "{{ item.dns_name }}"
+        state: absent
+      loop: "{{ cloned_vms }}"
+      delegate_to: localhost
+      ignore_errors: true
+
+    - name: "🚀 VMs starten (optional)"
+      community.proxmox.proxmox_kvm:
+        api_host: "{{ api_config.api_host }}"
+        api_user: "{{ api_config.api_user }}"
+        api_token_id: "{{ api_config.api_token_id }}"
+        api_token_secret: "{{ token_secret }}"
+        validate_certs: "{{ api_config.validate_certs }}"
+
+        node: "{{ api_config.node }}"
+        vmid: "{{ item.vmid }}"
+        state: started
+
+      loop: "{{ cloned_vms }}"
+      when: true  # VMs automatisch starten
+
+    - name: "🔐 Neue SSH-Keys zu known_hosts hinzufügen (IP)"
+      shell: |
+        ssh-keyscan -H {{ item.cloud_init.ip | regex_replace('/.*$', '') }} >> ~/.ssh/known_hosts
+      loop: "{{ cloned_vms }}"
+      delegate_to: localhost
+      ignore_errors: true
+      when: true  # Neue SSH-Keys automatisch hinzufügen
+
+    - name: "🔐 Neue SSH-Keys zu known_hosts hinzufügen (DNS)"
+      shell: |
+        ssh-keyscan -H {{ item.dns_name }} >> ~/.ssh/known_hosts
+      loop: "{{ cloned_vms }}"
+      delegate_to: localhost
+      ignore_errors: true
+      when: true  # Neue SSH-Keys für DNS-Namen automatisch hinzufügen

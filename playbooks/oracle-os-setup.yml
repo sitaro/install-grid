@@ -1,0 +1,26 @@
+---
+- name: Oracle OS Setup - Prepare systems for Oracle Grid Infrastructure
+  hosts: oracle_nodes
+  become: yes
+  gather_facts: yes
+  vars:
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+    # ansible_python_interpreter: /usr/bin/python3.9
+    # system_python_interpreter: /usr/bin/python3
+
+  roles:
+    - role: opitzconsulting.ansible_oracle.orahost_meta
+      when: configure_oracle_os | default(true)
+    - role: opitzconsulting.ansible_oracle.orahost
+      when: configure_oracle_os | default(true)
+
+  tasks:
+    - name: "📋 OS Setup Summary"
+      debug:
+        msg: |
+          Oracle OS Setup completed for {{ ansible_hostname }}
+          - Kernel parameters configured
+          - Oracle users and groups created
+          - Required packages installed
+          - System limits configured
+          - Oracle directories prepared

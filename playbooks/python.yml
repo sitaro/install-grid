@@ -1,0 +1,24 @@
+---
+- name: Prepare hosts for modern Ansible collections
+  hosts: all
+  become: yes
+  gather_facts: no
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+  tasks:
+    - name: Install Python 3.9 parallel
+      raw: yum install -y python39 python39-pip
+
+    - name: Verify system Python still works
+      raw: /usr/bin/python3 --version
+      register: system_python
+
+    - name: Verify Python 3.9 is available
+      raw: /usr/bin/python3.9 --version
+      register: python39
+
+    - name: Show Python versions
+      debug:
+        msg:
+          - "System Python: {{ system_python.stdout }}"
+          - "Python 3.9: {{ python39.stdout }}"

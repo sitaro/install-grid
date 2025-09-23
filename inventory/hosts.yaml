@@ -1,0 +1,60 @@
+---
+all:
+  children:
+    proxmox_hosts:
+      hosts:
+        proxmox.mathops.de:
+          # Proxmox API Konfiguration mit Token
+          proxmox_api_host: proxmox.mathops.de
+          proxmox_api_token_id: "{{ vault_proxmox_token_id }}"
+          proxmox_api_token_secret: "{{ vault_proxmox_token_secret }}"
+          proxmox_api_validate_certs: false
+          
+          # Node Konfiguration
+          proxmox_node: pve
+          
+          # Storage Konfiguration
+          proxmox_storage: local-lvm
+          proxmox_iso_storage: local
+
+    proxmox_vms:
+      hosts:
+        # Hier werden VMs definiert
+      vars:
+        # Standard VM Einstellungen
+        vm_memory: 2048
+        vm_cores: 2
+        vm_disk_size: 32
+        vm_cpu_type: qemu64
+        vm_ostype: l26
+        vm_network_bridge: vmbr0
+
+    oracle_nodes:
+      hosts:
+        oracle01:
+          ansible_host: 192.168.30.71
+          oracle_node_role: node1
+          oracle_instance_name: oracle1
+        oracle02:
+          ansible_host: 192.168.30.72
+          oracle_node_role: node2
+          oracle_instance_name: oracle2
+      vars:
+        ansible_user: ansible
+        ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+        ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+        # ansible_python_interpreter: /opt/ansible-venv/bin/python
+        oracle_cluster_nodes:
+          - { name: "oracle01", ip: "192.168.30.71", vip: "192.168.30.81", private_ip: "192.168.31.71" }
+          - { name: "oracle02", ip: "192.168.30.72", vip: "192.168.30.82", private_ip: "192.168.31.72" }
+
+    iscsi_targets:
+      hosts:
+        iscsi.mathops.info:
+          ansible_host: iscsi.mathops.info
+          ansible_user: ansible
+          ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+
+  # vars:
+  #   # Ansible Einstellungen
+  #   ansible_python_interpreter: /usr/bin/python3
