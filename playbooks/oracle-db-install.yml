@@ -1,0 +1,19 @@
+---
+- name: Oracle 19c Database Installation
+  hosts: dataguard
+  become: yes
+  gather_facts: yes
+  vars:
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+
+  roles:
+    - role: opitzconsulting.ansible_oracle.oraswdb_install
+      when: install_oracle_db | default(true)
+
+  tasks:
+    - name: "📋 Oracle Database Software Installation Summary"
+      debug:
+        msg: |
+          Oracle Database 19c software installation completed for {{ ansible_hostname }}
+          - Oracle binaries installed
+          - Oracle Home configured

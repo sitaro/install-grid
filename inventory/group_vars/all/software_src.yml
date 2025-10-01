@@ -1,0 +1,52 @@
+---
+# Software Source Configuration
+
+# Oracle software staging directory
+oracle_stage: /u01/stage
+oracle_stage_remote: ""
+oracle_stage_install: "{{ oracle_stage }}"
+
+# Webserver Configuration - Software download von HTTP-Server
+is_sw_source_local: false
+oracle_sw_copy: true
+oracle_sw_source_www: http://oraweb.mathops.info/orasw
+
+# NFS mount for installation media (nicht verwendet bei Webserver)
+nfs_server_sw: ""
+nfs_server_sw_path: ""
+
+# Software images for Grid Infrastructure
+oracle_sw_image_gi:
+  - {filename: V982068-01.zip, version: 19.3.0.0, creates: install/.img.bin}
+
+oracle_sw_image_db:
+  - {filename: V982063-01.zip, version: 19.3.0.0, creates: install/.img.bin}
+
+# OPatch utility (required for patching)
+oracle_opatch_patch:
+  - {filename: p6880880_190000_Linux-x86-64.zip, version: 19.3.0.0}
+
+# Patches for Grid Infrastructure
+oracle_sw_patches:
+  - {filename: p37957391_190000_Linux-x86-64.zip, patchid: 37957391, version: 19.3.0.0, patchversion: 19.28.0.0.250715, description: "GI RU 19.22.0.0.250715"}
+
+# Patches for Database
+oracle_sw_patches_db:
+  - {filename: p37960098_190000_Linux-x86-64.zip, patchid: 37960098, version: 19.3.0.0, patchversion: 19.28.0.0.250715, description: "DB RU 19.25.0.0.250715"}  
+
+# Software directory structure
+oracle_inventory_loc: /u01/app/oraInventory
+oracle_base: /u01/app/oracle
+oracle_base_gi: /u01/app/gridinfra
+
+www_download_bin: curl
+
+# OS Package Installation
+install_os_packages: true
+
+# Patch Source Configuration
+oracle_sw_copy_patches: true
+oracle_stage_patches: /u01/stage/patches
+apply_patches_db: true
+
+oracle_patch_download_host: oraweb.mathops.info

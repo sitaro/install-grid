@@ -1,6 +1,6 @@
 ---
 - name: Oracle OS Setup - Prepare systems for Oracle Grid Infrastructure
-  hosts: oracle_nodes
+  hosts: all
   become: yes
   gather_facts: yes
   vars:
@@ -8,10 +8,58 @@
     # ansible_python_interpreter: /usr/bin/python3.9
     # system_python_interpreter: /usr/bin/python3
 
+  pre_tasks:
+    - name: Install packages for Oracle installation
+      package:
+        name:
+          - smartmontools
+          - unzip
+          - libnsl
+          - make
+          - gcc
+          - gcc-c++
+          - kernel-devel
+          - binutils
+          - glibc-devel
+          - lsof
+          - oracle-epel-release-el8
+        state: present
+
+    - name: Install packages from epel repo
+      package:
+        name:
+          - htop
+          - rlwrap
+
+    - name: Configure /etc/hosts for Oracle Grid Infrastructure
+      copy:
+        content: |
+          127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+          {{ ansible_default_ipv4.address }}  {{ inventory_hostname }} oracle-scan
+        dest: /etc/hosts
+        backup: yes
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Disable IPv6
+      sysctl:
+        name: "{{ item }}"
+        value: "1"
+        state: present
+        reload: yes
+        sysctl_set: yes
+      loop:
+        - net.ipv6.conf.all.disable_ipv6
+        - net.ipv6.conf.default.disable_ipv6
+        - net.ipv6.conf.lo.disable_ipv6
+
   roles:
     - role: opitzconsulting.ansible_oracle.orahost_meta
       when: configure_oracle_os | default(true)
     - role: opitzconsulting.ansible_oracle.orahost
+      when: configure_oracle_os | default(true)
+    - role: opitzconsulting.ansible_oracle.orahost_storage
       when: configure_oracle_os | default(true)
 
   tasks:

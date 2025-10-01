@@ -1,12 +1,11 @@
 ---
 - name: Setup iSCSI ASM Disks for Oracle
-  hosts: oracle_nodes
+  hosts: all
   become: yes
   gather_facts: true
   vars:
     ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
-    ansible_python_interpreter: /usr/bin/python3.9
-
+  
   tasks:
     - name: "📋 Check Oracle nodes connectivity"
       ping:
@@ -30,6 +29,16 @@
       loop:
         - iscsid
         - iscsi
+
+    - name: "🔧 Configure iSCSI Target ACLs"
+      shell: |
+        # Create ACL for each initiator
+        targetcli /iscsi/{{ iscsi_target_iqn }}/tpg1/acls create {{ iscsi_initiator_names[item] }}
+        targetcli saveconfig
+      delegate_to: "{{ iscsi_target_server }}"
+      loop: "{{ groups['dataguard'] }}"
+      become: yes
+      ignore_errors: yes
 
     - name: "🔍 Discover iSCSI targets"
       command: iscsiadm -m discovery -t st -p {{ iscsi_target_server }}:{{ iscsi_target_port }}

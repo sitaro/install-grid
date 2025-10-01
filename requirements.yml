@@ -4,3 +4,4 @@ collections:
     version: ">=1.3.0"
   - name: opitzconsulting.ansible_oracle
     version: ">=4.13.1"
+  - name: community.general

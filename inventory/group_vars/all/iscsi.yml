@@ -1,5 +1,6 @@
 # iSCSI Konfiguration
 iscsi_target_server: "iscsi.mathops.info"
+iscsi_target_iqn: "iqn.2024-01.info.mathops:target1"
 iscsi_target_port: 3260
 
 # iSCSI Targets und LUNs
@@ -19,3 +20,6 @@ iscsi_targets:
 iscsi_initiator_names:
   oracle01: "iqn.2024-01.info.mathops:oracle01"
   oracle02: "iqn.2024-01.info.mathops:oracle02"
+  oracle03: "iqn.2024-01.info.mathops:oracle03"
+  # dataguard01: "iqn.2024-01.info.mathops:dataguard01"
+  # dataguard02: "iqn.2024-01.info.mathops:dataguard02"

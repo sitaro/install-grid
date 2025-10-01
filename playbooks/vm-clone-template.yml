@@ -4,9 +4,39 @@
   gather_facts: false
 
   # 🏗️ Alle Variablen werden aus inventory/group_vars/all/vms.yml geladen
-      
+
+  vars:
+    # 🎯 Gefilterte VM-Liste basierend auf den Konfigurationsvariablen
+    filtered_vms: >-
+      {{
+        cloned_vms if process_all_vms else
+        cloned_vms | selectattr('tags', 'in', vm_filter_by_tags) | list if vm_filter_by_tags | length > 0 else
+        cloned_vms | selectattr('name', 'in', vm_filter_by_names) | list if vm_filter_by_names | length > 0 else
+        []
+      }}
 
   tasks:
+    - name: "📊 Zeige gefilterte VMs an"
+      debug:
+        msg: |
+          Verarbeite {{ filtered_vms | length }} von {{ cloned_vms | length }} VMs:
+          {% for vm in filtered_vms %}
+          - {{ vm.name }} ({{ vm.tags }})
+          {% endfor %}
+      when: filtered_vms | length > 0
+
+    - name: "⚠️ Keine VMs zum Verarbeiten gefunden"
+      debug:
+        msg: |
+          Keine VMs gefunden basierend auf den aktuellen Filtern:
+          - Tags-Filter: {{ vm_filter_by_tags }}
+          - Namen-Filter: {{ vm_filter_by_names }}
+          - Alle VMs verarbeiten: {{ process_all_vms }}
+      when: filtered_vms | length == 0
+
+    - name: "🚫 Beende Playbook - keine VMs zu verarbeiten"
+      meta: end_play
+      when: filtered_vms | length == 0
     - name: "🗑️ VMs stoppen (falls delete_vms=true)"
       community.proxmox.proxmox_kvm:
         api_host: "{{ api_config.api_host }}"
@@ -18,7 +48,7 @@
         vmid: "{{ item.vmid }}"
         state: stopped
         force: true
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       when: delete_vms | default(false)
       ignore_errors: true
 
@@ -32,7 +62,7 @@
         node: "{{ api_config.node }}"
         vmid: "{{ item.vmid }}"
         state: absent
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       when: delete_vms | default(false)
       ignore_errors: true
 
@@ -91,7 +121,7 @@
         protection: false
         timeout: 600  # 10 Minuten Timeout für VM-Erstellung
 
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       register: clone_results
 
     - name: "📊 Cloning-Ergebnisse anzeigen"
@@ -127,14 +157,14 @@
         state: present
         update: true
 
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
 
     - name: "🧹 Alte SSH-Keys aus known_hosts entfernen"
       known_hosts:
         path: ~/.ssh/known_hosts
         name: "{{ item.cloud_init.ip | regex_replace('/.*$', '') }}"
         state: absent
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
 
@@ -143,7 +173,7 @@
         path: ~/.ssh/known_hosts
         name: "{{ item.dns_name }}"
         state: absent
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
 
@@ -159,13 +189,17 @@
         vmid: "{{ item.vmid }}"
         state: started
 
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       when: true  # VMs automatisch starten
+
+    - name: Pause für 1 Minute
+      pause:
+        seconds: 60
 
     - name: "🔐 Neue SSH-Keys zu known_hosts hinzufügen (IP)"
       shell: |
         ssh-keyscan -H {{ item.cloud_init.ip | regex_replace('/.*$', '') }} >> ~/.ssh/known_hosts
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
       when: true  # Neue SSH-Keys automatisch hinzufügen
@@ -173,7 +207,21 @@
     - name: "🔐 Neue SSH-Keys zu known_hosts hinzufügen (DNS)"
       shell: |
         ssh-keyscan -H {{ item.dns_name }} >> ~/.ssh/known_hosts
-      loop: "{{ cloned_vms }}"
+      loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
       when: true  # Neue SSH-Keys für DNS-Namen automatisch hinzufügen
+
+    - name: Warte bis cloud-init beendet ist
+      command: cloud-init status --wait
+      become: yes
+      changed_when: false
+      timeout: 1200  # 20 Minuten Timeout
+      delegate_to: "{{ item.cloud_init.ip | regex_replace('/.*$', '') }}"
+      loop: "{{ filtered_vms }}"
+
+    - name: reboot
+      reboot:
+      become: yes
+      delegate_to: "{{ item.cloud_init.ip | regex_replace('/.*$', '') }}"
+      loop: "{{ filtered_vms }}"

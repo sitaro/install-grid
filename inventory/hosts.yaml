@@ -35,15 +35,36 @@ all:
           ansible_host: 192.168.30.71
           oracle_node_role: node1
           oracle_instance_name: oracle1
+          ansible_python_interpreter: /usr/libexec/platform-python
+          ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
         oracle02:
           ansible_host: 192.168.30.72
           oracle_node_role: node2
           oracle_instance_name: oracle2
+          ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
+        oracle03:
+          ansible_host: 192.168.30.81
+          oracle_node_role: node3
+          oracle_instance_name: oracle3
+          ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
+        oracle04:
+          ansible_host: 192.168.30.82
+          oracle_node_role: node4
+          oracle_instance_name: oracle4
+          ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
+
+    restart:
+      hosts:
+        oracle01:
+          ansible_host: 192.168.30.71
+        oracle03:
+          ansible_host: 192.168.30.81
       vars:
         ansible_user: ansible
         ansible_ssh_private_key_file: ~/.ssh/id_ed25519
         ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
-        # ansible_python_interpreter: /opt/ansible-venv/bin/python
+        ansible_python_interpreter: auto_legacy_silent
+        configure_interconnect: false
         oracle_cluster_nodes:
           - { name: "oracle01", ip: "192.168.30.71", vip: "192.168.30.81", private_ip: "192.168.31.71" }
           - { name: "oracle02", ip: "192.168.30.72", vip: "192.168.30.82", private_ip: "192.168.31.72" }
@@ -54,6 +75,29 @@ all:
           ansible_host: iscsi.mathops.info
           ansible_user: ansible
           ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+
+    dataguard:
+      hosts:
+        dataguard01:
+          ansible_host: 192.168.30.77
+          ansible_user: ansible
+          ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+          ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+          ansible_python_interpreter: /usr/libexec/platform-python
+          ansible_fqdn: dataguard01.mathops.info
+          ansible_hostname: dataguard01
+          ansible_domain: mathops.info
+          ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
+        dataguard02:
+          ansible_host: 192.168.30.78
+          ansible_user: ansible
+          ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+          ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+          ansible_python_interpreter: /usr/libexec/platform-python
+          ansible_fqdn: dataguard02.mathops.info
+          ansible_hostname: dataguard02
+          ansible_domain: mathops.info
+          ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
 
   # vars:
   #   # Ansible Einstellungen

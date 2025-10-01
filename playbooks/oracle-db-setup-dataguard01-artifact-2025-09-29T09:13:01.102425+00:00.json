@@ -1,0 +1,2740 @@
+{
+    "plays": [
+        {
+            "___progress": "100%",
+            "__changed": 0,
+            "__failed": 0,
+            "__ignored": 0,
+            "__in progress": 13,
+            "__ok": 9,
+            "__percent_complete": 100,
+            "__play_name": "Oracle Database Setup - DataGuard01 ACTIO Database",
+            "__progress": "Complete",
+            "__skipped": 10,
+            "__task_count": 32,
+            "__unreachable": 0,
+            "name": "Oracle Database Setup - DataGuard01 ACTIO Database",
+            "pattern": "dataguard01",
+            "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+            "play_pattern": "dataguard01",
+            "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+            "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+            "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+            "tasks": [
+                {
+                    "__changed": false,
+                    "__duration": "2s",
+                    "__host": "dataguard01",
+                    "__number": 0,
+                    "__result": "Ok",
+                    "__task": "Gathering Facts",
+                    "__task_action": "gather_facts",
+                    "duration": 2.267111,
+                    "end": "2025-09-29T09:12:56.776650+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "_ansible_no_log": false,
+                        "_ansible_verbose_override": true,
+                        "ansible_facts": {
+                            "ansible_all_ipv4_addresses": [
+                                "192.168.30.77"
+                            ],
+                            "ansible_all_ipv6_addresses": [],
+                            "ansible_apparmor": {
+                                "status": "disabled"
+                            },
+                            "ansible_architecture": "x86_64",
+                            "ansible_bios_date": "04/01/2014",
+                            "ansible_bios_vendor": "SeaBIOS",
+                            "ansible_bios_version": "rel-1.16.3-0-ga6ed6b701f0a-prebuilt.qemu.org",
+                            "ansible_board_asset_tag": "NA",
+                            "ansible_board_name": "NA",
+                            "ansible_board_serial": "NA",
+                            "ansible_board_vendor": "NA",
+                            "ansible_board_version": "NA",
+                            "ansible_chassis_asset_tag": "NA",
+                            "ansible_chassis_serial": "NA",
+                            "ansible_chassis_vendor": "QEMU",
+                            "ansible_chassis_version": "pc-i440fx-9.2",
+                            "ansible_cmdline": {
+                                "BOOT_IMAGE": "(hd0,msdos1)/vmlinuz-5.15.0-312.187.5.3.el8uek.x86_64",
+                                "crashkernel": "auto",
+                                "quiet": true,
+                                "rd.lvm.lv": "ol/swap",
+                                "resume": "/dev/mapper/ol-swap",
+                                "rhgb": true,
+                                "ro": true,
+                                "root": "/dev/mapper/ol-root"
+                            },
+                            "ansible_date_time": {
+                                "date": "2025-09-29",
+                                "day": "29",
+                                "epoch": "1759137176",
+                                "epoch_int": "1759137176",
+                                "hour": "11",
+                                "iso8601": "2025-09-29T09:12:56Z",
+                                "iso8601_basic": "20250929T111256091075",
+                                "iso8601_basic_short": "20250929T111256",
+                                "iso8601_micro": "2025-09-29T09:12:56.091075Z",
+                                "minute": "12",
+                                "month": "09",
+                                "second": "56",
+                                "time": "11:12:56",
+                                "tz": "CEST",
+                                "tz_dst": "CEST",
+                                "tz_offset": "+0200",
+                                "weekday": "Monday",
+                                "weekday_number": "1",
+                                "weeknumber": "39",
+                                "year": "2025"
+                            },
+                            "ansible_default_ipv4": {
+                                "address": "192.168.30.77",
+                                "alias": "eth0",
+                                "broadcast": "192.168.30.255",
+                                "gateway": "192.168.30.1",
+                                "interface": "eth0",
+                                "macaddress": "bc:24:11:bd:c9:63",
+                                "mtu": 1500,
+                                "netmask": "255.255.255.0",
+                                "network": "192.168.30.0",
+                                "prefix": "24",
+                                "type": "ether"
+                            },
+                            "ansible_default_ipv6": {},
+                            "ansible_device_links": {
+                                "ids": {
+                                    "dm-0": [
+                                        "dm-name-ol-root",
+                                        "dm-uuid-LVM-vmGo3k6sODQsMXGT4OXVgZ42J4HzqSTM7JhD4yqiYSvaZ7r6irsegaVq9l21anTG"
+                                    ],
+                                    "dm-1": [
+                                        "dm-name-ol-swap",
+                                        "dm-uuid-LVM-vmGo3k6sODQsMXGT4OXVgZ42J4HzqSTMTECgkGXGClZlc1EEdRktTSANM6xzk7q3"
+                                    ],
+                                    "dm-2": [
+                                        "dm-name-vgora-lvorabase",
+                                        "dm-uuid-LVM-f4VZYWaDuUrU2t1R8JxF2ENhpqevJSkdK5kPFhYhA92neO7GexQVhzkfNSShfa2b"
+                                    ],
+                                    "dm-3": [
+                                        "dm-name-vgora-lvoradata",
+                                        "dm-uuid-LVM-f4VZYWaDuUrU2t1R8JxF2ENhpqevJSkdlZalJ96jUKfMyH7HMzabnXfxE7tqRfPi"
+                                    ],
+                                    "sda": [
+                                        "scsi-0QEMU_QEMU_HARDDISK_drive-scsi0"
+                                    ],
+                                    "sda1": [
+                                        "scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-part1"
+                                    ],
+                                    "sda2": [
+                                        "lvm-pv-uuid-hD2z0R-MEKx-vhQ1-gG7E-y0ea-J6b1-UM7MaP",
+                                        "scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-part2"
+                                    ],
+                                    "sdb": [
+                                        "scsi-0QEMU_QEMU_HARDDISK_drive-scsi1"
+                                    ],
+                                    "sdb1": [
+                                        "lvm-pv-uuid-HTz7ZM-pAkZ-HL5v-Kp5h-cZ9z-IHqB-mME3GG",
+                                        "scsi-0QEMU_QEMU_HARDDISK_drive-scsi1-part1"
+                                    ],
+                                    "sr0": [
+                                        "ata-QEMU_DVD-ROM_QM00001"
+                                    ],
+                                    "sr1": [
+                                        "ata-QEMU_DVD-ROM_QM00003"
+                                    ]
+                                },
+                                "labels": {
+                                    "sr0": [
+                                        "cidata"
+                                    ],
+                                    "sr1": [
+                                        "OL-8-10-0-BaseOS-x86_64"
+                                    ]
+                                },
+                                "masters": {
+                                    "sda2": [
+                                        "dm-0",
+                                        "dm-1"
+                                    ],
+                                    "sdb1": [
+                                        "dm-2",
+                                        "dm-3"
+                                    ]
+                                },
+                                "uuids": {
+                                    "dm-0": [
+                                        "5fc21aa3-a42f-4303-896c-71409178cff4"
+                                    ],
+                                    "dm-1": [
+                                        "5e91122b-0796-4ce2-baa8-f4d2b0acc9a6"
+                                    ],
+                                    "dm-2": [
+                                        "b64a82a0-4da8-4061-b797-a98098676507"
+                                    ],
+                                    "dm-3": [
+                                        "b89c774b-e92f-4a46-ad34-175530435bdb"
+                                    ],
+                                    "sda1": [
+                                        "d7616d0e-0f0a-4250-a567-f61192a62e4a"
+                                    ],
+                                    "sr0": [
+                                        "2025-09-29-09-03-16-00"
+                                    ],
+                                    "sr1": [
+                                        "2024-05-25-09-39-40-00"
+                                    ]
+                                }
+                            },
+                            "ansible_devices": {
+                                "dm-0": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "dm-name-ol-root",
+                                            "dm-uuid-LVM-vmGo3k6sODQsMXGT4OXVgZ42J4HzqSTM7JhD4yqiYSvaZ7r6irsegaVq9l21anTG"
+                                        ],
+                                        "labels": [],
+                                        "masters": [],
+                                        "uuids": [
+                                            "5fc21aa3-a42f-4303-896c-71409178cff4"
+                                        ]
+                                    },
+                                    "model": null,
+                                    "partitions": {},
+                                    "removable": "0",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "",
+                                    "sectors": "96468992",
+                                    "sectorsize": "512",
+                                    "size": "46.00 GB",
+                                    "support_discard": "4096",
+                                    "vendor": null,
+                                    "virtual": 1
+                                },
+                                "dm-1": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "dm-name-ol-swap",
+                                            "dm-uuid-LVM-vmGo3k6sODQsMXGT4OXVgZ42J4HzqSTMTECgkGXGClZlc1EEdRktTSANM6xzk7q3"
+                                        ],
+                                        "labels": [],
+                                        "masters": [],
+                                        "uuids": [
+                                            "5e91122b-0796-4ce2-baa8-f4d2b0acc9a6"
+                                        ]
+                                    },
+                                    "model": null,
+                                    "partitions": {},
+                                    "removable": "0",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "",
+                                    "sectors": "35643392",
+                                    "sectorsize": "512",
+                                    "size": "17.00 GB",
+                                    "support_discard": "4096",
+                                    "vendor": null,
+                                    "virtual": 1
+                                },
+                                "dm-2": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "dm-name-vgora-lvorabase",
+                                            "dm-uuid-LVM-f4VZYWaDuUrU2t1R8JxF2ENhpqevJSkdK5kPFhYhA92neO7GexQVhzkfNSShfa2b"
+                                        ],
+                                        "labels": [],
+                                        "masters": [],
+                                        "uuids": [
+                                            "b64a82a0-4da8-4061-b797-a98098676507"
+                                        ]
+                                    },
+                                    "model": null,
+                                    "partitions": {},
+                                    "removable": "0",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "",
+                                    "sectors": "52428800",
+                                    "sectorsize": "512",
+                                    "size": "25.00 GB",
+                                    "support_discard": "4096",
+                                    "vendor": null,
+                                    "virtual": 1
+                                },
+                                "dm-3": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "dm-name-vgora-lvoradata",
+                                            "dm-uuid-LVM-f4VZYWaDuUrU2t1R8JxF2ENhpqevJSkdlZalJ96jUKfMyH7HMzabnXfxE7tqRfPi"
+                                        ],
+                                        "labels": [],
+                                        "masters": [],
+                                        "uuids": [
+                                            "b89c774b-e92f-4a46-ad34-175530435bdb"
+                                        ]
+                                    },
+                                    "model": null,
+                                    "partitions": {},
+                                    "removable": "0",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "",
+                                    "sectors": "52428800",
+                                    "sectorsize": "512",
+                                    "size": "25.00 GB",
+                                    "support_discard": "4096",
+                                    "vendor": null,
+                                    "virtual": 1
+                                },
+                                "sda": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "scsi-0QEMU_QEMU_HARDDISK_drive-scsi0"
+                                        ],
+                                        "labels": [],
+                                        "masters": [],
+                                        "uuids": []
+                                    },
+                                    "model": "QEMU HARDDISK",
+                                    "partitions": {
+                                        "sda1": {
+                                            "holders": [],
+                                            "links": {
+                                                "ids": [
+                                                    "scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-part1"
+                                                ],
+                                                "labels": [],
+                                                "masters": [],
+                                                "uuids": [
+                                                    "d7616d0e-0f0a-4250-a567-f61192a62e4a"
+                                                ]
+                                            },
+                                            "sectors": "2097152",
+                                            "sectorsize": 512,
+                                            "size": "1.00 GB",
+                                            "start": "2048",
+                                            "uuid": "d7616d0e-0f0a-4250-a567-f61192a62e4a"
+                                        },
+                                        "sda2": {
+                                            "holders": [
+                                                "ol-swap",
+                                                "ol-root"
+                                            ],
+                                            "links": {
+                                                "ids": [
+                                                    "lvm-pv-uuid-hD2z0R-MEKx-vhQ1-gG7E-y0ea-J6b1-UM7MaP",
+                                                    "scsi-0QEMU_QEMU_HARDDISK_drive-scsi0-part2"
+                                                ],
+                                                "labels": [],
+                                                "masters": [
+                                                    "dm-0",
+                                                    "dm-1"
+                                                ],
+                                                "uuids": []
+                                            },
+                                            "sectors": "132118528",
+                                            "sectorsize": 512,
+                                            "size": "63.00 GB",
+                                            "start": "2099200",
+                                            "uuid": null
+                                        }
+                                    },
+                                    "removable": "0",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "none",
+                                    "sectors": "134217728",
+                                    "sectorsize": "512",
+                                    "size": "64.00 GB",
+                                    "support_discard": "4096",
+                                    "vendor": "QEMU",
+                                    "virtual": 1
+                                },
+                                "sdb": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "scsi-0QEMU_QEMU_HARDDISK_drive-scsi1"
+                                        ],
+                                        "labels": [],
+                                        "masters": [],
+                                        "uuids": []
+                                    },
+                                    "model": "QEMU HARDDISK",
+                                    "partitions": {
+                                        "sdb1": {
+                                            "holders": [
+                                                "vgora-lvorabase",
+                                                "vgora-lvoradata"
+                                            ],
+                                            "links": {
+                                                "ids": [
+                                                    "lvm-pv-uuid-HTz7ZM-pAkZ-HL5v-Kp5h-cZ9z-IHqB-mME3GG",
+                                                    "scsi-0QEMU_QEMU_HARDDISK_drive-scsi1-part1"
+                                                ],
+                                                "labels": [],
+                                                "masters": [
+                                                    "dm-2",
+                                                    "dm-3"
+                                                ],
+                                                "uuids": []
+                                            },
+                                            "sectors": "134213632",
+                                            "sectorsize": 512,
+                                            "size": "64.00 GB",
+                                            "start": "2048",
+                                            "uuid": null
+                                        }
+                                    },
+                                    "removable": "0",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "none",
+                                    "sectors": "134217728",
+                                    "sectorsize": "512",
+                                    "size": "64.00 GB",
+                                    "support_discard": "4096",
+                                    "vendor": "QEMU",
+                                    "virtual": 1
+                                },
+                                "sr0": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "ata-QEMU_DVD-ROM_QM00001"
+                                        ],
+                                        "labels": [
+                                            "cidata"
+                                        ],
+                                        "masters": [],
+                                        "uuids": [
+                                            "2025-09-29-09-03-16-00"
+                                        ]
+                                    },
+                                    "model": "QEMU DVD-ROM",
+                                    "partitions": {},
+                                    "removable": "1",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "mq-deadline",
+                                    "sectors": "8192",
+                                    "sectorsize": "2048",
+                                    "size": "4.00 MB",
+                                    "support_discard": "0",
+                                    "vendor": "QEMU",
+                                    "virtual": 1
+                                },
+                                "sr1": {
+                                    "holders": [],
+                                    "host": "",
+                                    "links": {
+                                        "ids": [
+                                            "ata-QEMU_DVD-ROM_QM00003"
+                                        ],
+                                        "labels": [
+                                            "OL-8-10-0-BaseOS-x86_64"
+                                        ],
+                                        "masters": [],
+                                        "uuids": [
+                                            "2024-05-25-09-39-40-00"
+                                        ]
+                                    },
+                                    "model": "QEMU DVD-ROM",
+                                    "partitions": {},
+                                    "removable": "1",
+                                    "rotational": "1",
+                                    "sas_address": null,
+                                    "sas_device_handle": null,
+                                    "scheduler_mode": "mq-deadline",
+                                    "sectors": "27650048",
+                                    "sectorsize": "2048",
+                                    "size": "13.18 GB",
+                                    "support_discard": "0",
+                                    "vendor": "QEMU",
+                                    "virtual": 1
+                                }
+                            },
+                            "ansible_distribution": "OracleLinux",
+                            "ansible_distribution_file_parsed": true,
+                            "ansible_distribution_file_path": "/etc/oracle-release",
+                            "ansible_distribution_file_search_string": "Oracle Linux",
+                            "ansible_distribution_file_variety": "OracleLinux",
+                            "ansible_distribution_major_version": "8",
+                            "ansible_distribution_release": "NA",
+                            "ansible_distribution_version": "8.10",
+                            "ansible_dns": {
+                                "nameservers": [
+                                    "192.168.30.1",
+                                    "8.8.8.8"
+                                ],
+                                "search": [
+                                    "mathops.info"
+                                ]
+                            },
+                            "ansible_domain": "",
+                            "ansible_effective_group_id": 0,
+                            "ansible_effective_user_id": 0,
+                            "ansible_eth0": {
+                                "active": true,
+                                "device": "eth0",
+                                "features": {
+                                    "esp_hw_offload": "off [fixed]",
+                                    "esp_tx_csum_hw_offload": "off [fixed]",
+                                    "fcoe_mtu": "off [fixed]",
+                                    "generic_receive_offload": "on",
+                                    "generic_segmentation_offload": "on",
+                                    "highdma": "on [fixed]",
+                                    "hsr_dup_offload": "off [fixed]",
+                                    "hsr_fwd_offload": "off [fixed]",
+                                    "hsr_tag_ins_offload": "off [fixed]",
+                                    "hsr_tag_rm_offload": "off [fixed]",
+                                    "hw_tc_offload": "off [fixed]",
+                                    "l2_fwd_offload": "off [fixed]",
+                                    "large_receive_offload": "off [fixed]",
+                                    "loopback": "off [fixed]",
+                                    "macsec_hw_offload": "off [fixed]",
+                                    "netns_local": "off [fixed]",
+                                    "ntuple_filters": "off [fixed]",
+                                    "receive_hashing": "off [fixed]",
+                                    "rx_all": "off [fixed]",
+                                    "rx_checksumming": "on [fixed]",
+                                    "rx_fcs": "off [fixed]",
+                                    "rx_gro_hw": "on",
+                                    "rx_gro_list": "off",
+                                    "rx_udp_gro_forwarding": "off",
+                                    "rx_udp_tunnel_port_offload": "off [fixed]",
+                                    "rx_vlan_filter": "on [fixed]",
+                                    "rx_vlan_offload": "off [fixed]",
+                                    "rx_vlan_stag_filter": "off [fixed]",
+                                    "rx_vlan_stag_hw_parse": "off [fixed]",
+                                    "scatter_gather": "on",
+                                    "tcp_segmentation_offload": "on",
+                                    "tls_hw_record": "off [fixed]",
+                                    "tls_hw_rx_offload": "off [fixed]",
+                                    "tls_hw_tx_offload": "off [fixed]",
+                                    "tx_checksum_fcoe_crc": "off [fixed]",
+                                    "tx_checksum_ip_generic": "on",
+                                    "tx_checksum_ipv4": "off [fixed]",
+                                    "tx_checksum_ipv6": "off [fixed]",
+                                    "tx_checksum_sctp": "off [fixed]",
+                                    "tx_checksumming": "on",
+                                    "tx_esp_segmentation": "off [fixed]",
+                                    "tx_fcoe_segmentation": "off [fixed]",
+                                    "tx_gre_csum_segmentation": "off [fixed]",
+                                    "tx_gre_segmentation": "off [fixed]",
+                                    "tx_gso_list": "off [fixed]",
+                                    "tx_gso_partial": "off [fixed]",
+                                    "tx_gso_robust": "on [fixed]",
+                                    "tx_ipxip4_segmentation": "off [fixed]",
+                                    "tx_ipxip6_segmentation": "off [fixed]",
+                                    "tx_lockless": "off [fixed]",
+                                    "tx_nocache_copy": "off",
+                                    "tx_scatter_gather": "on",
+                                    "tx_scatter_gather_fraglist": "off [fixed]",
+                                    "tx_sctp_segmentation": "off [fixed]",
+                                    "tx_tcp6_segmentation": "on",
+                                    "tx_tcp_ecn_segmentation": "on",
+                                    "tx_tcp_mangleid_segmentation": "off",
+                                    "tx_tcp_segmentation": "on",
+                                    "tx_tunnel_remcsum_segmentation": "off [fixed]",
+                                    "tx_udp_segmentation": "off [fixed]",
+                                    "tx_udp_tnl_csum_segmentation": "off [fixed]",
+                                    "tx_udp_tnl_segmentation": "off [fixed]",
+                                    "tx_vlan_offload": "off [fixed]",
+                                    "tx_vlan_stag_hw_insert": "off [fixed]",
+                                    "vlan_challenged": "off [fixed]"
+                                },
+                                "hw_timestamp_filters": [],
+                                "ipv4": {
+                                    "address": "192.168.30.77",
+                                    "broadcast": "192.168.30.255",
+                                    "netmask": "255.255.255.0",
+                                    "network": "192.168.30.0",
+                                    "prefix": "24"
+                                },
+                                "macaddress": "bc:24:11:bd:c9:63",
+                                "module": "virtio_net",
+                                "mtu": 1500,
+                                "pciid": "virtio1",
+                                "promisc": false,
+                                "speed": -1,
+                                "timestamping": [],
+                                "type": "ether"
+                            },
+                            "ansible_fibre_channel_wwn": [],
+                            "ansible_fips": false,
+                            "ansible_form_factor": "Other",
+                            "ansible_fqdn": "dataguard01",
+                            "ansible_hostname": "dataguard01",
+                            "ansible_hostnqn": "nqn.2014-08.org.nvmexpress:uuid:494cff96-25f7-42fc-abdb-73590a1cbd0a",
+                            "ansible_interfaces": [
+                                "lo",
+                                "eth0"
+                            ],
+                            "ansible_is_chroot": false,
+                            "ansible_iscsi_iqn": "",
+                            "ansible_kernel": "5.15.0-312.187.5.3.el8uek.x86_64",
+                            "ansible_kernel_version": "#2 SMP Sun Sep 21 08:53:14 PDT 2025",
+                            "ansible_lo": {
+                                "active": true,
+                                "device": "lo",
+                                "features": {
+                                    "esp_hw_offload": "off [fixed]",
+                                    "esp_tx_csum_hw_offload": "off [fixed]",
+                                    "fcoe_mtu": "off [fixed]",
+                                    "generic_receive_offload": "on",
+                                    "generic_segmentation_offload": "on",
+                                    "highdma": "on [fixed]",
+                                    "hsr_dup_offload": "off [fixed]",
+                                    "hsr_fwd_offload": "off [fixed]",
+                                    "hsr_tag_ins_offload": "off [fixed]",
+                                    "hsr_tag_rm_offload": "off [fixed]",
+                                    "hw_tc_offload": "off [fixed]",
+                                    "l2_fwd_offload": "off [fixed]",
+                                    "large_receive_offload": "off [fixed]",
+                                    "loopback": "on [fixed]",
+                                    "macsec_hw_offload": "off [fixed]",
+                                    "netns_local": "on [fixed]",
+                                    "ntuple_filters": "off [fixed]",
+                                    "receive_hashing": "off [fixed]",
+                                    "rx_all": "off [fixed]",
+                                    "rx_checksumming": "on [fixed]",
+                                    "rx_fcs": "off [fixed]",
+                                    "rx_gro_hw": "off [fixed]",
+                                    "rx_gro_list": "off",
+                                    "rx_udp_gro_forwarding": "off",
+                                    "rx_udp_tunnel_port_offload": "off [fixed]",
+                                    "rx_vlan_filter": "off [fixed]",
+                                    "rx_vlan_offload": "off [fixed]",
+                                    "rx_vlan_stag_filter": "off [fixed]",
+                                    "rx_vlan_stag_hw_parse": "off [fixed]",
+                                    "scatter_gather": "on",
+                                    "tcp_segmentation_offload": "on",
+                                    "tls_hw_record": "off [fixed]",
+                                    "tls_hw_rx_offload": "off [fixed]",
+                                    "tls_hw_tx_offload": "off [fixed]",
+                                    "tx_checksum_fcoe_crc": "off [fixed]",
+                                    "tx_checksum_ip_generic": "on [fixed]",
+                                    "tx_checksum_ipv4": "off [fixed]",
+                                    "tx_checksum_ipv6": "off [fixed]",
+                                    "tx_checksum_sctp": "on [fixed]",
+                                    "tx_checksumming": "on",
+                                    "tx_esp_segmentation": "off [fixed]",
+                                    "tx_fcoe_segmentation": "off [fixed]",
+                                    "tx_gre_csum_segmentation": "off [fixed]",
+                                    "tx_gre_segmentation": "off [fixed]",
+                                    "tx_gso_list": "on",
+                                    "tx_gso_partial": "off [fixed]",
+                                    "tx_gso_robust": "off [fixed]",
+                                    "tx_ipxip4_segmentation": "off [fixed]",
+                                    "tx_ipxip6_segmentation": "off [fixed]",
+                                    "tx_lockless": "on [fixed]",
+                                    "tx_nocache_copy": "off [fixed]",
+                                    "tx_scatter_gather": "on [fixed]",
+                                    "tx_scatter_gather_fraglist": "on [fixed]",
+                                    "tx_sctp_segmentation": "on",
+                                    "tx_tcp6_segmentation": "on",
+                                    "tx_tcp_ecn_segmentation": "on",
+                                    "tx_tcp_mangleid_segmentation": "on",
+                                    "tx_tcp_segmentation": "on",
+                                    "tx_tunnel_remcsum_segmentation": "off [fixed]",
+                                    "tx_udp_segmentation": "on",
+                                    "tx_udp_tnl_csum_segmentation": "off [fixed]",
+                                    "tx_udp_tnl_segmentation": "off [fixed]",
+                                    "tx_vlan_offload": "off [fixed]",
+                                    "tx_vlan_stag_hw_insert": "off [fixed]",
+                                    "vlan_challenged": "on [fixed]"
+                                },
+                                "hw_timestamp_filters": [],
+                                "ipv4": {
+                                    "address": "127.0.0.1",
+                                    "broadcast": "",
+                                    "netmask": "255.0.0.0",
+                                    "network": "127.0.0.0",
+                                    "prefix": "8"
+                                },
+                                "mtu": 65536,
+                                "promisc": false,
+                                "timestamping": [],
+                                "type": "loopback"
+                            },
+                            "ansible_loadavg": {
+                                "15m": 0.0,
+                                "1m": 0.0,
+                                "5m": 0.0
+                            },
+                            "ansible_local": {},
+                            "ansible_lsb": {},
+                            "ansible_lvm": {
+                                "lvs": {
+                                    "lvorabase": {
+                                        "size_g": "25.00",
+                                        "vg": "vgora"
+                                    },
+                                    "lvoradata": {
+                                        "size_g": "25.00",
+                                        "vg": "vgora"
+                                    },
+                                    "root": {
+                                        "size_g": "46.00",
+                                        "vg": "ol"
+                                    },
+                                    "swap": {
+                                        "size_g": "17.00",
+                                        "vg": "ol"
+                                    }
+                                },
+                                "pvs": {
+                                    "/dev/sda2": {
+                                        "free_g": "0",
+                                        "size_g": "63.00",
+                                        "vg": "ol"
+                                    },
+                                    "/dev/sdb1": {
+                                        "free_g": "14.00",
+                                        "size_g": "64.00",
+                                        "vg": "vgora"
+                                    }
+                                },
+                                "vgs": {
+                                    "ol": {
+                                        "free_g": "0",
+                                        "num_lvs": "2",
+                                        "num_pvs": "1",
+                                        "size_g": "63.00"
+                                    },
+                                    "vgora": {
+                                        "free_g": "14.00",
+                                        "num_lvs": "2",
+                                        "num_pvs": "1",
+                                        "size_g": "64.00"
+                                    }
+                                }
+                            },
+                            "ansible_machine": "x86_64",
+                            "ansible_machine_id": "494cff9625f742fcabdb73590a1cbd0a",
+                            "ansible_memfree_mb": 6667,
+                            "ansible_memory_mb": {
+                                "nocache": {
+                                    "free": 14758,
+                                    "used": 947
+                                },
+                                "real": {
+                                    "free": 6667,
+                                    "total": 15705,
+                                    "used": 9038
+                                },
+                                "swap": {
+                                    "cached": 0,
+                                    "free": 17402,
+                                    "total": 17403,
+                                    "used": 1
+                                }
+                            },
+                            "ansible_memtotal_mb": 15705,
+                            "ansible_mounts": [
+                                {
+                                    "block_available": 10739033,
+                                    "block_size": 4096,
+                                    "block_total": 12052736,
+                                    "block_used": 1313703,
+                                    "device": "/dev/mapper/ol-root",
+                                    "fstype": "xfs",
+                                    "inode_available": 24026976,
+                                    "inode_total": 24117248,
+                                    "inode_used": 90272,
+                                    "mount": "/",
+                                    "options": "rw,seclabel,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+                                    "size_available": 43987079168,
+                                    "size_total": 49368006656,
+                                    "uuid": "5fc21aa3-a42f-4303-896c-71409178cff4"
+                                },
+                                {
+                                    "block_available": 120246,
+                                    "block_size": 4096,
+                                    "block_total": 259584,
+                                    "block_used": 139338,
+                                    "device": "/dev/sda1",
+                                    "fstype": "xfs",
+                                    "inode_available": 523941,
+                                    "inode_total": 524288,
+                                    "inode_used": 347,
+                                    "mount": "/boot",
+                                    "options": "rw,seclabel,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+                                    "size_available": 492527616,
+                                    "size_total": 1063256064,
+                                    "uuid": "d7616d0e-0f0a-4250-a567-f61192a62e4a"
+                                },
+                                {
+                                    "block_available": 3728659,
+                                    "block_size": 4096,
+                                    "block_total": 6528000,
+                                    "block_used": 2799341,
+                                    "device": "/dev/mapper/vgora-lvorabase",
+                                    "fstype": "xfs",
+                                    "inode_available": 13060795,
+                                    "inode_total": 13107200,
+                                    "inode_used": 46405,
+                                    "mount": "/u01",
+                                    "options": "rw,seclabel,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+                                    "size_available": 15272587264,
+                                    "size_total": 26738688000,
+                                    "uuid": "b64a82a0-4da8-4061-b797-a98098676507"
+                                },
+                                {
+                                    "block_available": 6474215,
+                                    "block_size": 4096,
+                                    "block_total": 6528000,
+                                    "block_used": 53785,
+                                    "device": "/dev/mapper/vgora-lvoradata",
+                                    "fstype": "xfs",
+                                    "inode_available": 13107195,
+                                    "inode_total": 13107200,
+                                    "inode_used": 5,
+                                    "mount": "/u02",
+                                    "options": "rw,seclabel,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota",
+                                    "size_available": 26518384640,
+                                    "size_total": 26738688000,
+                                    "uuid": "b89c774b-e92f-4a46-ad34-175530435bdb"
+                                }
+                            ],
+                            "ansible_nodename": "dataguard01.mathops.info",
+                            "ansible_os_family": "RedHat",
+                            "ansible_pkg_mgr": "dnf",
+                            "ansible_proc_cmdline": {
+                                "BOOT_IMAGE": "(hd0,msdos1)/vmlinuz-5.15.0-312.187.5.3.el8uek.x86_64",
+                                "crashkernel": "auto",
+                                "quiet": true,
+                                "rd.lvm.lv": [
+                                    "ol/root",
+                                    "ol/swap"
+                                ],
+                                "resume": "/dev/mapper/ol-swap",
+                                "rhgb": true,
+                                "ro": true,
+                                "root": "/dev/mapper/ol-root"
+                            },
+                            "ansible_processor": [
+                                "0",
+                                "GenuineIntel",
+                                "Common KVM processor",
+                                "1",
+                                "GenuineIntel",
+                                "Common KVM processor",
+                                "2",
+                                "GenuineIntel",
+                                "Common KVM processor",
+                                "3",
+                                "GenuineIntel",
+                                "Common KVM processor"
+                            ],
+                            "ansible_processor_cores": 1,
+                            "ansible_processor_count": 4,
+                            "ansible_processor_nproc": 4,
+                            "ansible_processor_threads_per_core": 1,
+                            "ansible_processor_vcpus": 4,
+                            "ansible_product_name": "Standard PC (i440FX + PIIX, 1996)",
+                            "ansible_product_serial": "NA",
+                            "ansible_product_uuid": "8d0c96f2-c2f5-4cba-89af-d2a80c8dd6e1",
+                            "ansible_product_version": "pc-i440fx-9.2",
+                            "ansible_python": {
+                                "executable": "/usr/libexec/platform-python",
+                                "has_sslcontext": true,
+                                "type": "cpython",
+                                "version": {
+                                    "major": 3,
+                                    "micro": 8,
+                                    "minor": 6,
+                                    "releaselevel": "final",
+                                    "serial": 0
+                                },
+                                "version_info": [
+                                    3,
+                                    6,
+                                    8,
+                                    "final",
+                                    0
+                                ]
+                            },
+                            "ansible_python_version": "3.6.8",
+                            "ansible_real_group_id": 0,
+                            "ansible_real_user_id": 0,
+                            "ansible_selinux": {
+                                "config_mode": "disabled",
+                                "mode": "permissive",
+                                "policyvers": 33,
+                                "status": "enabled",
+                                "type": "targeted"
+                            },
+                            "ansible_selinux_python_present": true,
+                            "ansible_service_mgr": "systemd",
+                            "ansible_ssh_host_key_ecdsa_public": "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOPhfolqJlvwiUF2dYEuGuZZ0AVVVOvHdW/bTSqHN7NEF2yf6MoEnB4xyQx5zIHwU/FrnCPzKitdHLPlofefWqQ=",
+                            "ansible_ssh_host_key_ecdsa_public_keytype": "ecdsa-sha2-nistp256",
+                            "ansible_ssh_host_key_ed25519_public": "AAAAC3NzaC1lZDI1NTE5AAAAIMPSYSZpqZT/+xTF3aD+TSzQqqH4eTk042P+iFtFCgHx",
+                            "ansible_ssh_host_key_ed25519_public_keytype": "ssh-ed25519",
+                            "ansible_ssh_host_key_rsa_public": "AAAAB3NzaC1yc2EAAAADAQABAAABgQCuQtIc3lIo3J5VsEO8oA0P0uXqvJOFFZXczTxiSI7DheCBcC6sKeaSxVFH1XQQwS7pKMowfhmQbHL8XFHWM1dI5ihF61o9y3E/Rb5Vf0XJxZmUThZ61EWuJYyXut1zx5qmW/8a1YZEoHFK3XvNYnZ61mlWIG7MolJgd22gMftlKeR/dBU/7I92INUE4Gls3GMN6iQqEcxGY5XzbTuLCBu3TXBQ9MdhLzxUEdcewl7Xu5KFoYK3VXDU6pkS+cUH39bDIAhFqEQxRVcAAnsik4T8TozE8sGbxUGhji0nbG0Cwbyt06csly6Yru6pXDQKhgmMLDhMFKpA+ihVMpQ6rmcoFDLKIbjGNQPDp1Eti0jgt0+oZ0/J8TuCl0pzv/kufEjk9vJY2LwxTUr/m4V8TV1nUncV5XKU49dUP/Wj9fy1yp20sWHEvQHkCUX23XIeupKofFYcYRAJfHtoHRzVh51LuZ7P93cCMmyTUCPDEguSyXIEgKqStiRnw2mijbfDl70=",
+                            "ansible_ssh_host_key_rsa_public_keytype": "ssh-rsa",
+                            "ansible_swapfree_mb": 17402,
+                            "ansible_swaptotal_mb": 17403,
+                            "ansible_system": "Linux",
+                            "ansible_system_capabilities": [],
+                            "ansible_system_capabilities_enforced": "False",
+                            "ansible_system_vendor": "QEMU",
+                            "ansible_uptime_seconds": 7595,
+                            "ansible_user_dir": "/root",
+                            "ansible_user_gecos": "root",
+                            "ansible_user_gid": 0,
+                            "ansible_user_id": "root",
+                            "ansible_user_shell": "/bin/bash",
+                            "ansible_user_uid": 0,
+                            "ansible_userspace_architecture": "x86_64",
+                            "ansible_userspace_bits": "64",
+                            "ansible_virtualization_role": "guest",
+                            "ansible_virtualization_tech_guest": [
+                                "kvm"
+                            ],
+                            "ansible_virtualization_tech_host": [],
+                            "ansible_virtualization_type": "kvm",
+                            "gather_subset": [
+                                "all"
+                            ],
+                            "module_setup": true
+                        },
+                        "changed": false,
+                        "deprecations": [],
+                        "warnings": []
+                    },
+                    "resolved_action": "ansible.builtin.gather_facts",
+                    "start": "2025-09-29T09:12:54.509539+00:00",
+                    "task": "Gathering Facts",
+                    "task_action": "gather_facts",
+                    "task_args": "",
+                    "task_path": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml:2",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000334",
+                    "uuid": "e0fba7d4-cfa1-43e3-b378-1c2f60acacb8"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 1,
+                    "__result": "Skipped",
+                    "__task": "Type of Installation",
+                    "__task_action": "ansible.builtin.debug",
+                    "duration": 0.087351,
+                    "end": "2025-09-29T09:12:59.608333+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.debug",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "start": "2025-09-29T09:12:59.520982+00:00",
+                    "task": "Type of Installation",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:27",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001a",
+                    "uuid": "c174c931-7c02-4b62-aab4-7db222242fc3"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 2,
+                    "__result": "Skipped",
+                    "__task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.089703,
+                    "end": "2025-09-29T09:12:59.729518+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "start": "2025-09-29T09:12:59.639815+00:00",
+                    "task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:35",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001b",
+                    "uuid": "d4f4314c-9548-4f84-9077-fe690b35230a"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 3,
+                    "__result": "Skipped",
+                    "__task": "assert gi_patches",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.029323,
+                    "end": "2025-09-29T09:12:59.785019+00:00",
+                    "event_loop": "dict",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "start": "2025-09-29T09:12:59.755696+00:00",
+                    "task": "assert gi_patches",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:49",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001d",
+                    "uuid": "cfe37127-0183-449d-a047-849728d97021"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 4,
+                    "__result": "Skipped",
+                    "__task": "assert orasw_meta_cluster_hostgroup",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.086956,
+                    "end": "2025-09-29T09:12:59.911765+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orahost_meta",
+                    "role": "orahost_meta",
+                    "start": "2025-09-29T09:12:59.824809+00:00",
+                    "task": "assert orasw_meta_cluster_hostgroup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orahost_meta/tasks/assert_cluster.yml:11",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000028",
+                    "uuid": "d62485ae-7ef8-4b3b-9687-30c9d1c621bf"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 5,
+                    "__result": "In progress",
+                    "__task": "Type of Installation",
+                    "__task_action": "ansible.builtin.debug",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.debug",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "Type of Installation",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:27",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001a",
+                    "uuid": "27d2dd63-e408-4d9b-8ed5-0211d6bb9ec9"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 6,
+                    "__result": "In progress",
+                    "__task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:35",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001b",
+                    "uuid": "bbd9a57c-b37b-4c9a-9272-48c876cdce8b"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 7,
+                    "__result": "In progress",
+                    "__task": "assert gi_patches",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "assert gi_patches",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:49",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001d",
+                    "uuid": "09a335a1-1464-40dc-ac74-1e475052fd95"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 8,
+                    "__result": "In progress",
+                    "__task": "assert orasw_meta_cluster_hostgroup",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orahost_meta",
+                    "role": "orahost_meta",
+                    "task": "assert orasw_meta_cluster_hostgroup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orahost_meta/tasks/assert_cluster.yml:11",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000028",
+                    "uuid": "76700563-6167-49c1-9742-29f79792aec6"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 9,
+                    "__result": "Ok",
+                    "__task": "Assert ansible version",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.067175,
+                    "end": "2025-09-29T09:12:57.732311+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "_ansible_no_log": false,
+                        "changed": false,
+                        "msg": "All assertions passed"
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:57.665136+00:00",
+                    "task": "Assert ansible version",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/main.yml:3",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000046",
+                    "uuid": "db3915ff-e786-4c4f-acc8-4bf678eb40b9"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 10,
+                    "__result": "Skipped",
+                    "__task": "assert sqlnet_installed",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.055294,
+                    "end": "2025-09-29T09:12:57.810356+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:57.755062+00:00",
+                    "task": "assert sqlnet_installed",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_sqlnet.yml:9",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000004f",
+                    "uuid": "0dc2e3c2-41f9-4cf0-9999-f51b67b17811"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 11,
+                    "__result": "Skipped",
+                    "__task": "assert tnsnames_installed",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.056065,
+                    "end": "2025-09-29T09:12:57.889431+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:57.833366+00:00",
+                    "task": "assert tnsnames_installed",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_sqlnet.yml:51",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000055",
+                    "uuid": "141ff9e8-0a5d-4043-b36f-b715fd0356bb"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 12,
+                    "__result": "Ok",
+                    "__task": "assert listener_installed",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.129061,
+                    "end": "2025-09-29T09:12:58.042425+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "msg": "All items completed",
+                        "results": [
+                            {
+                                "_ansible_item_label": "LISTENER",
+                                "_ansible_no_log": false,
+                                "ansible_loop_var": "lsnri",
+                                "changed": false,
+                                "failed": false,
+                                "lsnri": {
+                                    "home": "db193-si-ee",
+                                    "listener_name": "LISTENER",
+                                    "listener_port": 1521,
+                                    "state": "present"
+                                },
+                                "msg": "All assertions passed"
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:57.913364+00:00",
+                    "task": "assert listener_installed",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_sqlnet.yml:95",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000005b",
+                    "uuid": "7ccdde24-6bf1-441a-a295-032b946c78a7"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 13,
+                    "__result": "Ok",
+                    "__task": "assert db_homes_config",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.130342,
+                    "end": "2025-09-29T09:12:58.194459+00:00",
+                    "event_loop": "dict",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "msg": "All items completed",
+                        "results": [
+                            {
+                                "_ansible_item_label": "db193-si-ee",
+                                "_ansible_no_log": false,
+                                "ansible_loop_var": "dbc",
+                                "changed": false,
+                                "dbc": {
+                                    "key": "db193-si-ee",
+                                    "value": {
+                                        "edition": "EE",
+                                        "imagename": "V982063-01.zip",
+                                        "opatch": [
+                                            {
+                                                "filename": "p37960098_190000_Linux-x86-64.zip",
+                                                "patchid": 37960098,
+                                                "patchversion": "19.25.0.0.241015",
+                                                "state": "present"
+                                            }
+                                        ],
+                                        "opatch_minversion": "12.2.0.1.36",
+                                        "opatch_update": true,
+                                        "oracle_home": "/u01/app/oracle/product/19.3.0/dbhome_1",
+                                        "state": "present",
+                                        "version": "19.3.0.0"
+                                    }
+                                },
+                                "failed": false,
+                                "msg": "All assertions passed"
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:58.064117+00:00",
+                    "task": "assert db_homes_config",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:10",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000064",
+                    "uuid": "1158aa9a-1e01-410b-a430-0b944e41bf67"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 14,
+                    "__result": "Ok",
+                    "__task": "assert db_homes_installed",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.110119,
+                    "end": "2025-09-29T09:12:58.325018+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "msg": "All items completed",
+                        "results": [
+                            {
+                                "_ansible_item_label": "db193-si-ee",
+                                "_ansible_no_log": false,
+                                "ansible_loop_var": "ass_dbh",
+                                "ass_dbh": {
+                                    "apply_patches": true,
+                                    "home": "db193-si-ee",
+                                    "state": "present"
+                                },
+                                "changed": false,
+                                "failed": false,
+                                "msg": "All assertions passed"
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:58.214899+00:00",
+                    "task": "assert db_homes_installed",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:59",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000069",
+                    "uuid": "54f2b312-539b-4821-a622-a5f2df33cdd1"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 15,
+                    "__result": "Skipped",
+                    "__task": "Check switch for  orasw_meta_assert_oracle_databases",
+                    "__task_action": "ansible.builtin.debug",
+                    "duration": 0.077417,
+                    "end": "2025-09-29T09:12:58.424121+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.debug",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:58.346704+00:00",
+                    "task": "Check switch for  orasw_meta_assert_oracle_databases",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:73",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000006b",
+                    "uuid": "03845bca-7613-4e48-b38d-9a99ca36d4a6"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 16,
+                    "__result": "Ok",
+                    "__task": "assert oracle_databases",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.230196,
+                    "end": "2025-09-29T09:12:58.676211+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "msg": "All items completed",
+                        "results": [
+                            {
+                                "_ansible_item_label": "ACTIO",
+                                "_ansible_no_log": false,
+                                "ansible_loop_var": "ass_odb",
+                                "ass_odb": {
+                                    "archivelog": false,
+                                    "datafile_dest": "/u02/oradata",
+                                    "flashback": false,
+                                    "force_logging": true,
+                                    "home": "db193-si-ee",
+                                    "init_parameters": [
+                                        {
+                                            "name": "audit_trail",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "NONE"
+                                        },
+                                        {
+                                            "dbca": false,
+                                            "name": "processes",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "400"
+                                        },
+                                        {
+                                            "name": "local_listener",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "LISTENER"
+                                        },
+                                        {
+                                            "name": "archive_lag_target",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "900"
+                                        },
+                                        {
+                                            "name": "control_management_pack_access",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "NONE"
+                                        },
+                                        {
+                                            "name": "control_file_record_keep_time",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "30"
+                                        },
+                                        {
+                                            "name": "db_files",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "200"
+                                        },
+                                        {
+                                            "name": "deferred_segment_creation",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "false"
+                                        },
+                                        {
+                                            "name": "filesystemio_options",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "setall"
+                                        },
+                                        {
+                                            "name": "job_queue_processes",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "10"
+                                        },
+                                        {
+                                            "name": "log_archive_dest_1",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "location=USE_DB_RECOVERY_FILE_DEST"
+                                        },
+                                        {
+                                            "name": "log_buffer",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "64M"
+                                        },
+                                        {
+                                            "name": "pga_aggregate_target",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "200M"
+                                        },
+                                        {
+                                            "name": "sga_target",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "1800M"
+                                        },
+                                        {
+                                            "name": "recyclebin",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "off"
+                                        },
+                                        {
+                                            "name": "standby_file_management",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "AUTO"
+                                        },
+                                        {
+                                            "name": "streams_pool_size",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "152M"
+                                        },
+                                        {
+                                            "name": "_cursor_obsolete_threshold",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "1024"
+                                        },
+                                        {
+                                            "name": "max_pdbs",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "3"
+                                        },
+                                        {
+                                            "dbca": false,
+                                            "name": "clonedb",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "true"
+                                        },
+                                        {
+                                            "name": "db_create_file_dest",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "/u02/oradata"
+                                        },
+                                        {
+                                            "name": "db_create_online_log_dest_1",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "/u02/oradata"
+                                        },
+                                        {
+                                            "dbca": false,
+                                            "name": "db_recovery_file_dest_size",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "10G"
+                                        }
+                                    ],
+                                    "is_container": false,
+                                    "listener_name": "LISTENER",
+                                    "listener_port": 1521,
+                                    "local_listener": "LISTENER",
+                                    "oracle_database_type": "MULTIPURPOSE",
+                                    "oracle_db_name": "ACTIO",
+                                    "oracle_db_type": "SI",
+                                    "profiles": [
+                                        {
+                                            "attributes": [
+                                                {
+                                                    "name": "password_life_time",
+                                                    "value": "unlimited"
+                                                }
+                                            ],
+                                            "name": "DEFAULT",
+                                            "state": "present"
+                                        }
+                                    ],
+                                    "recoveryfile_dest": "/u02/fra",
+                                    "redolog_groups": 3,
+                                    "redolog_size": "75M",
+                                    "rman_jobs": [
+                                        {
+                                            "name": "parameter"
+                                        },
+                                        {
+                                            "day": "*",
+                                            "disabled": false,
+                                            "hour": "01",
+                                            "minute": "10",
+                                            "name": "offline_level0",
+                                            "weekday": "0"
+                                        }
+                                    ],
+                                    "state": "present",
+                                    "statspack": {
+                                        "purgedays": 14,
+                                        "snaplevel": 5,
+                                        "state": "present"
+                                    },
+                                    "storage_type": "FS",
+                                    "tablespaces": [
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "4G",
+                                            "name": "system",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "4G",
+                                            "name": "sysaux",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "8G",
+                                            "name": "undotbs1",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "2G",
+                                            "name": "users",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "4G",
+                                            "name": "temp",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        }
+                                    ],
+                                    "users": [
+                                        {
+                                            "schema": "dbsnmp",
+                                            "state": "unlocked",
+                                            "update_password": "always"
+                                        },
+                                        {
+                                            "grants": [
+                                                "select_catalog_role",
+                                                "create session"
+                                            ],
+                                            "schema": "c##check_mk",
+                                            "state": "present"
+                                        }
+                                    ]
+                                },
+                                "changed": false,
+                                "failed": false,
+                                "msg": "All assertions passed"
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:58.446015+00:00",
+                    "task": "assert oracle_databases",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:84",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000006d",
+                    "uuid": "bf09e767-82dd-456d-8857-4f23d71f0be7"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 17,
+                    "__result": "Skipped",
+                    "__task": "assert oracle_pdbs",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.055452,
+                    "end": "2025-09-29T09:12:58.753635+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:58.698183+00:00",
+                    "task": "assert oracle_pdbs",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:146",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000073",
+                    "uuid": "3a008c8e-7cbb-4cfa-8afa-fb433a9a3a50"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 18,
+                    "__result": "Skipped",
+                    "__task": "assert grid_base",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.055283,
+                    "end": "2025-09-29T09:12:58.832115+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:58.776832+00:00",
+                    "task": "assert grid_base",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_cluster.yml:12",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000007c",
+                    "uuid": "750b76f8-972e-41a5-8819-8d81d19b7de0"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 19,
+                    "__result": "Ok",
+                    "__task": "manage_db | assert",
+                    "__task_action": "ansible.builtin.include_tasks",
+                    "duration": 0.05368,
+                    "end": "2025-09-29T09:12:58.925135+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "include": "assert.yml",
+                        "include_args": {}
+                    },
+                    "resolved_action": null,
+                    "resolved_role": "opitzconsulting.ansible_oracle.oradb_manage_db",
+                    "role": "oradb_manage_db",
+                    "start": "2025-09-29T09:12:58.871455+00:00",
+                    "task": "manage_db | assert",
+                    "task_action": "ansible.builtin.include_tasks",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oradb_manage_db/tasks/main.yml:3",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000007e",
+                    "uuid": "2781aa5e-7651-477c-8fc7-d62ea9ab7854"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 20,
+                    "__result": "In progress",
+                    "__task": "Type of Installation",
+                    "__task_action": "ansible.builtin.debug",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.debug",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "Type of Installation",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:27",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001a",
+                    "uuid": "8b4cdc23-e82c-4a71-ac20-b390f0212ad6"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 21,
+                    "__result": "In progress",
+                    "__task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:35",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001b",
+                    "uuid": "96c9a1c0-d529-42a9-b73e-e0cf432d6633"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 22,
+                    "__result": "In progress",
+                    "__task": "assert gi_patches",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "assert gi_patches",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:49",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001d",
+                    "uuid": "26cd013e-3111-4b6e-baca-c45678dc886a"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 23,
+                    "__result": "In progress",
+                    "__task": "assert orasw_meta_cluster_hostgroup",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orahost_meta",
+                    "role": "orahost_meta",
+                    "task": "assert orasw_meta_cluster_hostgroup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orahost_meta/tasks/assert_cluster.yml:11",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000028",
+                    "uuid": "5eda2321-90e8-45b8-bdd5-7622b66d7046"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 24,
+                    "__result": "In progress",
+                    "__task": "Type of Installation",
+                    "__task_action": "ansible.builtin.debug",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.debug",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "Type of Installation",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:27",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001a",
+                    "uuid": "aa3c6864-3a77-4ed8-a8ea-db4ea200a8fa"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 25,
+                    "__result": "In progress",
+                    "__task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "Assert Variables for Restart/Grid Infrastructure Setup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:35",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001b",
+                    "uuid": "f0b231ac-26a2-4581-96d3-749349b4dbfb"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 26,
+                    "__result": "In progress",
+                    "__task": "assert gi_patches",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.oraswgi_meta",
+                    "role": "oraswgi_meta",
+                    "task": "assert gi_patches",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oraswgi_meta/tasks/assert.yml:49",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000001d",
+                    "uuid": "24ce5689-5cec-49d5-8fa2-df5588ef527a"
+                },
+                {
+                    "__changed": "unknown",
+                    "__duration": "Pending",
+                    "__host": "dataguard01",
+                    "__number": 27,
+                    "__result": "In progress",
+                    "__task": "assert orasw_meta_cluster_hostgroup",
+                    "__task_action": "ansible.builtin.assert",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orahost_meta",
+                    "role": "orahost_meta",
+                    "task": "assert orasw_meta_cluster_hostgroup",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orahost_meta/tasks/assert_cluster.yml:11",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-000000000028",
+                    "uuid": "a6327c45-744b-4d5e-8ab0-dd88f210c8fc"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 28,
+                    "__result": "Ok",
+                    "__task": "assert db_homes_config",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.147825,
+                    "end": "2025-09-29T09:13:00.125308+00:00",
+                    "event_loop": "dict",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "msg": "All items completed",
+                        "results": [
+                            {
+                                "_ansible_item_label": "db193-si-ee",
+                                "_ansible_no_log": false,
+                                "ansible_loop_var": "dbc",
+                                "changed": false,
+                                "dbc": {
+                                    "key": "db193-si-ee",
+                                    "value": {
+                                        "edition": "EE",
+                                        "imagename": "V982063-01.zip",
+                                        "opatch": [
+                                            {
+                                                "filename": "p37960098_190000_Linux-x86-64.zip",
+                                                "patchid": 37960098,
+                                                "patchversion": "19.25.0.0.241015",
+                                                "state": "present"
+                                            }
+                                        ],
+                                        "opatch_minversion": "12.2.0.1.36",
+                                        "opatch_update": true,
+                                        "oracle_home": "/u01/app/oracle/product/19.3.0/dbhome_1",
+                                        "state": "present",
+                                        "version": "19.3.0.0"
+                                    }
+                                },
+                                "failed": false,
+                                "msg": "All assertions passed"
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:12:59.977483+00:00",
+                    "task": "assert db_homes_config",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:10",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-00000000009e",
+                    "uuid": "8bf79f67-8251-4b7e-ae0d-08d25e9b05ba"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 29,
+                    "__result": "Ok",
+                    "__task": "assert db_homes_installed",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.114423,
+                    "end": "2025-09-29T09:13:00.264682+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "msg": "All items completed",
+                        "results": [
+                            {
+                                "_ansible_item_label": "db193-si-ee",
+                                "_ansible_no_log": false,
+                                "ansible_loop_var": "ass_dbh",
+                                "ass_dbh": {
+                                    "apply_patches": true,
+                                    "home": "db193-si-ee",
+                                    "state": "present"
+                                },
+                                "changed": false,
+                                "failed": false,
+                                "msg": "All assertions passed"
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:13:00.150259+00:00",
+                    "task": "assert db_homes_installed",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:59",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-0000000000a3",
+                    "uuid": "c3086e3c-8194-44ba-9117-6a462bfbef28"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 30,
+                    "__result": "Skipped",
+                    "__task": "Check switch for  orasw_meta_assert_oracle_databases",
+                    "__task_action": "ansible.builtin.debug",
+                    "duration": 0.08111,
+                    "end": "2025-09-29T09:13:00.366869+00:00",
+                    "event_loop": null,
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.debug",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:13:00.285759+00:00",
+                    "task": "Check switch for  orasw_meta_assert_oracle_databases",
+                    "task_action": "ansible.builtin.debug",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:73",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-0000000000a5",
+                    "uuid": "c3202891-1be1-4fc5-b51d-07d3a490e428"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 31,
+                    "__result": "Ok",
+                    "__task": "assert oracle_databases",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.252597,
+                    "end": "2025-09-29T09:13:00.642947+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "res": {
+                        "changed": false,
+                        "msg": "All items completed",
+                        "results": [
+                            {
+                                "_ansible_item_label": "ACTIO",
+                                "_ansible_no_log": false,
+                                "ansible_loop_var": "ass_odb",
+                                "ass_odb": {
+                                    "archivelog": false,
+                                    "datafile_dest": "/u02/oradata",
+                                    "flashback": false,
+                                    "force_logging": true,
+                                    "home": "db193-si-ee",
+                                    "init_parameters": [
+                                        {
+                                            "name": "audit_trail",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "NONE"
+                                        },
+                                        {
+                                            "dbca": false,
+                                            "name": "processes",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "400"
+                                        },
+                                        {
+                                            "name": "local_listener",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "LISTENER"
+                                        },
+                                        {
+                                            "name": "archive_lag_target",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "900"
+                                        },
+                                        {
+                                            "name": "control_management_pack_access",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "NONE"
+                                        },
+                                        {
+                                            "name": "control_file_record_keep_time",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "30"
+                                        },
+                                        {
+                                            "name": "db_files",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "200"
+                                        },
+                                        {
+                                            "name": "deferred_segment_creation",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "false"
+                                        },
+                                        {
+                                            "name": "filesystemio_options",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "setall"
+                                        },
+                                        {
+                                            "name": "job_queue_processes",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "10"
+                                        },
+                                        {
+                                            "name": "log_archive_dest_1",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "location=USE_DB_RECOVERY_FILE_DEST"
+                                        },
+                                        {
+                                            "name": "log_buffer",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "64M"
+                                        },
+                                        {
+                                            "name": "pga_aggregate_target",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "200M"
+                                        },
+                                        {
+                                            "name": "sga_target",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "1800M"
+                                        },
+                                        {
+                                            "name": "recyclebin",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "off"
+                                        },
+                                        {
+                                            "name": "standby_file_management",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "AUTO"
+                                        },
+                                        {
+                                            "name": "streams_pool_size",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "152M"
+                                        },
+                                        {
+                                            "name": "_cursor_obsolete_threshold",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "1024"
+                                        },
+                                        {
+                                            "name": "max_pdbs",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "3"
+                                        },
+                                        {
+                                            "dbca": false,
+                                            "name": "clonedb",
+                                            "scope": "spfile",
+                                            "state": "present",
+                                            "value": "true"
+                                        },
+                                        {
+                                            "name": "db_create_file_dest",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "/u02/oradata"
+                                        },
+                                        {
+                                            "name": "db_create_online_log_dest_1",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "/u02/oradata"
+                                        },
+                                        {
+                                            "dbca": false,
+                                            "name": "db_recovery_file_dest_size",
+                                            "scope": "both",
+                                            "state": "present",
+                                            "value": "10G"
+                                        }
+                                    ],
+                                    "is_container": false,
+                                    "listener_name": "LISTENER",
+                                    "listener_port": 1521,
+                                    "local_listener": "LISTENER",
+                                    "oracle_database_type": "MULTIPURPOSE",
+                                    "oracle_db_name": "ACTIO",
+                                    "oracle_db_type": "SI",
+                                    "profiles": [
+                                        {
+                                            "attributes": [
+                                                {
+                                                    "name": "password_life_time",
+                                                    "value": "unlimited"
+                                                }
+                                            ],
+                                            "name": "DEFAULT",
+                                            "state": "present"
+                                        }
+                                    ],
+                                    "recoveryfile_dest": "/u02/fra",
+                                    "redolog_groups": 3,
+                                    "redolog_size": "75M",
+                                    "rman_jobs": [
+                                        {
+                                            "name": "parameter"
+                                        },
+                                        {
+                                            "day": "*",
+                                            "disabled": false,
+                                            "hour": "01",
+                                            "minute": "10",
+                                            "name": "offline_level0",
+                                            "weekday": "0"
+                                        }
+                                    ],
+                                    "state": "present",
+                                    "statspack": {
+                                        "purgedays": 14,
+                                        "snaplevel": 5,
+                                        "state": "present"
+                                    },
+                                    "storage_type": "FS",
+                                    "tablespaces": [
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "4G",
+                                            "name": "system",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "4G",
+                                            "name": "sysaux",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "8G",
+                                            "name": "undotbs1",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "2G",
+                                            "name": "users",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        },
+                                        {
+                                            "autoextend": true,
+                                            "bigfile": false,
+                                            "content": "permanent",
+                                            "maxsize": "4G",
+                                            "name": "temp",
+                                            "next": "50M",
+                                            "size": "10M",
+                                            "state": "present"
+                                        }
+                                    ],
+                                    "users": [
+                                        {
+                                            "schema": "dbsnmp",
+                                            "state": "unlocked",
+                                            "update_password": "always"
+                                        },
+                                        {
+                                            "grants": [
+                                                "select_catalog_role",
+                                                "create session"
+                                            ],
+                                            "schema": "c##check_mk",
+                                            "state": "present"
+                                        }
+                                    ]
+                                },
+                                "changed": false,
+                                "failed": false,
+                                "msg": "All assertions passed"
+                            }
+                        ]
+                    },
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:13:00.390350+00:00",
+                    "task": "assert oracle_databases",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:84",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-0000000000a7",
+                    "uuid": "d129dd06-6594-45a4-a2df-fd294b729295"
+                },
+                {
+                    "__changed": false,
+                    "__duration": "0s",
+                    "__host": "dataguard01",
+                    "__number": 32,
+                    "__result": "Skipped",
+                    "__task": "assert oracle_pdbs",
+                    "__task_action": "ansible.builtin.assert",
+                    "duration": 0.058128,
+                    "end": "2025-09-29T09:13:00.722656+00:00",
+                    "event_loop": "items",
+                    "host": "dataguard01",
+                    "play": "Oracle Database Setup - DataGuard01 ACTIO Database",
+                    "play_pattern": "dataguard01",
+                    "play_uuid": "bc2411dd-795d-9b91-7383-000000000009",
+                    "playbook": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml",
+                    "playbook_uuid": "0c77d64d-5540-4b79-8e0c-ae4bd57a7527",
+                    "remote_addr": "dataguard01",
+                    "resolved_action": "ansible.builtin.assert",
+                    "resolved_role": "opitzconsulting.ansible_oracle.orasw_meta",
+                    "role": "orasw_meta",
+                    "start": "2025-09-29T09:13:00.664528+00:00",
+                    "task": "assert oracle_pdbs",
+                    "task_action": "ansible.builtin.assert",
+                    "task_args": "",
+                    "task_path": "/home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/orasw_meta/tasks/assert_oracle_databases.yml:146",
+                    "task_uuid": "bc2411dd-795d-9b91-7383-0000000000ad",
+                    "uuid": "1da4e5e9-3b29-4af2-b40f-c4195702187f"
+                }
+            ],
+            "uuid": "bc2411dd-795d-9b91-7383-000000000009"
+        }
+    ],
+    "settings_entries": {
+        "ansible-navigator": {
+            "ansible": {
+                "cmdline": "-t '!listener'",
+                "config": {
+                    "help": false
+                },
+                "doc": {
+                    "help": false,
+                    "plugin": {
+                        "type": "module"
+                    }
+                },
+                "inventory": {
+                    "entries": [
+                        "/home/ansible/install-grid/inventory"
+                    ],
+                    "help": false
+                },
+                "playbook": {
+                    "help": false,
+                    "path": "/home/ansible/install-grid/playbooks/oracle-db-setup-dataguard01.yml"
+                }
+            },
+            "ansible-builder": {
+                "help": false,
+                "workdir": "/home/ansible/install-grid"
+            },
+            "ansible-runner": {
+                "job-events": false
+            },
+            "app": "run",
+            "collection-doc-cache-path": "/home/ansible/.cache/ansible-navigator/collection_doc_cache.db",
+            "color": {
+                "enable": true,
+                "osc4": true
+            },
+            "editor": {
+                "command": "vi +{line_number} {filename}",
+                "console": true
+            },
+            "enable-prompts": false,
+            "exec": {
+                "command": "/bin/bash",
+                "shell": true
+            },
+            "execution-environment": {
+                "container-engine": "docker",
+                "enabled": false,
+                "image": "ghcr.io/ansible/creator-ee:v0.22.0",
+                "pull": {
+                    "policy": "tag"
+                }
+            },
+            "format": "yaml",
+            "images": {
+                "details": [
+                    "everything"
+                ]
+            },
+            "logging": {
+                "append": true,
+                "file": "/home/ansible/install-grid/ansible-navigator.log",
+                "level": "warning"
+            },
+            "mode": "interactive",
+            "playbook-artifact": {
+                "enable": true,
+                "save-as": "{playbook_dir}/{playbook_name}-artifact-{time_stamp}.json"
+            },
+            "settings": {
+                "effective": false,
+                "sample": false,
+                "schema": "json",
+                "sources": false
+            },
+            "time-zone": "UTC"
+        }
+    },
+    "settings_sources": {
+        "ansible-navigator.ansible-builder.help": "Defaults",
+        "ansible-navigator.ansible-builder.workdir": "Defaults",
+        "ansible-navigator.ansible-lint.config": "Not set",
+        "ansible-navigator.ansible-lint.lintables": "Not set",
+        "ansible-navigator.ansible-runner.artifact-dir": "Not set",
+        "ansible-navigator.ansible-runner.job-events": "Defaults",
+        "ansible-navigator.ansible-runner.rotate-artifacts-count": "Not set",
+        "ansible-navigator.ansible-runner.timeout": "Not set",
+        "ansible-navigator.ansible.cmdline": "Previous cli command",
+        "ansible-navigator.ansible.config.help": "Defaults",
+        "ansible-navigator.ansible.config.path": "Not set",
+        "ansible-navigator.ansible.doc.help": "Defaults",
+        "ansible-navigator.ansible.doc.plugin.name": "Not set",
+        "ansible-navigator.ansible.doc.plugin.type": "Defaults",
+        "ansible-navigator.ansible.inventory.entries": "Ansible configuration file",
+        "ansible-navigator.ansible.inventory.help": "Defaults",
+        "ansible-navigator.ansible.playbook.help": "Defaults",
+        "ansible-navigator.ansible.playbook.path": "Previous cli command",
+        "ansible-navigator.app": "Command line",
+        "ansible-navigator.collection-doc-cache-path": "Defaults",
+        "ansible-navigator.color.enable": "Defaults",
+        "ansible-navigator.color.osc4": "Defaults",
+        "ansible-navigator.editor.command": "Defaults",
+        "ansible-navigator.editor.console": "Defaults",
+        "ansible-navigator.enable-prompts": "Defaults",
+        "ansible-navigator.exec.command": "Defaults",
+        "ansible-navigator.exec.shell": "Defaults",
+        "ansible-navigator.execution-environment.container-engine": "Automatically determined",
+        "ansible-navigator.execution-environment.container-options": "Not set",
+        "ansible-navigator.execution-environment.enabled": "Settings file",
+        "ansible-navigator.execution-environment.environment-variables.pass": "Not set",
+        "ansible-navigator.execution-environment.environment-variables.set": "Not set",
+        "ansible-navigator.execution-environment.image": "Defaults",
+        "ansible-navigator.execution-environment.pull.arguments": "Not set",
+        "ansible-navigator.execution-environment.pull.policy": "Defaults",
+        "ansible-navigator.execution-environment.volume-mounts": "Not set",
+        "ansible-navigator.format": "Defaults",
+        "ansible-navigator.images.details": "Defaults",
+        "ansible-navigator.inventory-columns": "Not set",
+        "ansible-navigator.logging.append": "Defaults",
+        "ansible-navigator.logging.file": "Defaults",
+        "ansible-navigator.logging.level": "Defaults",
+        "ansible-navigator.mode": "Defaults",
+        "ansible-navigator.playbook-artifact.enable": "Defaults",
+        "ansible-navigator.playbook-artifact.replay": "Not set",
+        "ansible-navigator.playbook-artifact.save-as": "Defaults",
+        "ansible-navigator.settings.effective": "Defaults",
+        "ansible-navigator.settings.sample": "Defaults",
+        "ansible-navigator.settings.schema": "Defaults",
+        "ansible-navigator.settings.sources": "Defaults",
+        "ansible-navigator.time-zone": "Defaults",
+        "settings_file_path": "/home/ansible/install-grid/ansible-navigator.yml",
+        "settings_file_source": "Search path"
+    },
+    "status": "successful",
+    "status_color": 10,
+    "stdout": [
+        "",
+        "PLAY [Oracle Database Setup - DataGuard01 ACTIO Database] **********************",
+        "",
+        "TASK [Gathering Facts] *********************************************************",
+        "\u001b[0;32mok: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Type of Installation] ******",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Assert Variables for Restart/Grid Infrastructure Setup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : assert gi_patches] *********",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orahost_meta : assert orasw_meta_cluster_hostgroup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Type of Installation] ******",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Assert Variables for Restart/Grid Infrastructure Setup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : assert gi_patches] *********",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orahost_meta : assert orasw_meta_cluster_hostgroup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : Assert ansible version] ******",
+        "\u001b[0;32mok: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert sqlnet_installed] *****",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert tnsnames_installed] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert listener_installed] ***",
+        "\u001b[0;32mok: [dataguard01] => (item=LISTENER)\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert db_homes_config] ******",
+        "\u001b[0;32mok: [dataguard01] => (item=db193-si-ee)\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert db_homes_installed] ***",
+        "\u001b[0;32mok: [dataguard01] => (item=db193-si-ee)\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : Check switch for  orasw_meta_assert_oracle_databases] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert oracle_databases] *****",
+        "\u001b[0;32mok: [dataguard01] => (item=ACTIO)\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert oracle_pdbs] **********",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert grid_base] ************",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oradb_manage_db : manage_db | assert] *****",
+        "\u001b[0;36mincluded: /home/ansible/.ansible/collections/ansible_collections/opitzconsulting/ansible_oracle/roles/oradb_manage_db/tasks/assert.yml for dataguard01\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Type of Installation] ******",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Assert Variables for Restart/Grid Infrastructure Setup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : assert gi_patches] *********",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orahost_meta : assert orasw_meta_cluster_hostgroup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Type of Installation] ******",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : Assert Variables for Restart/Grid Infrastructure Setup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.oraswgi_meta : assert gi_patches] *********",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orahost_meta : assert orasw_meta_cluster_hostgroup] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert db_homes_config] ******",
+        "\u001b[0;32mok: [dataguard01] => (item=db193-si-ee)\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert db_homes_installed] ***",
+        "\u001b[0;32mok: [dataguard01] => (item=db193-si-ee)\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : Check switch for  orasw_meta_assert_oracle_databases] ***",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert oracle_databases] *****",
+        "\u001b[0;32mok: [dataguard01] => (item=ACTIO)\u001b[0m",
+        "",
+        "TASK [opitzconsulting.ansible_oracle.orasw_meta : assert oracle_pdbs] **********",
+        "\u001b[0;36mskipping: [dataguard01]\u001b[0m",
+        "",
+        "PLAY RECAP *********************************************************************",
+        "\u001b[0;32mdataguard01\u001b[0m                : \u001b[0;32mok=10  \u001b[0m changed=0    unreachable=0    failed=0    \u001b[0;36mskipped=23  \u001b[0m rescued=0    ignored=0   "
+    ],
+    "version": "2.0.0"
+}

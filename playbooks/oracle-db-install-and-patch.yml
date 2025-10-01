@@ -1,0 +1,25 @@
+---
+- name: Oracle Database Installation and Patching
+  hosts: dataguard
+  become: yes
+  gather_facts: yes
+  vars:
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+
+  roles:
+    # Install Oracle Database Software
+    - role: opitzconsulting.ansible_oracle.oraswdb_install
+      when: db_homes_config is defined
+
+    # Apply patches to Oracle Database
+    - role: opitzconsulting.ansible_oracle.oraswdb_manage_patches
+      when: db_homes_config is defined
+
+  tasks:
+    - name: "📋 Installation and Patching Summary"
+      debug:
+        msg: |
+          Oracle Database installation and patching completed for {{ ansible_hostname }}
+          - Database software installed
+          - Patches applied
+          - System ready for database creation
