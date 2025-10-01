@@ -1,6 +1,6 @@
 ---
 - name: Oracle Database Setup - DataGuard01 ACTIO Database
-  hosts: dataguard01
+  hosts: all
   become: yes
   gather_facts: yes
   vars:

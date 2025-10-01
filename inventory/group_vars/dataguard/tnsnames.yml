@@ -1,0 +1,29 @@
+---
+# TNSNames Configuration for dataguard01
+# Managed by ansible_oracle - oradb_manage_db role
+
+# TNSNames Dictionary Configuration
+oracle_tnsnames_config:
+  ACTIO:
+    connect:
+      service_name: ACTIO
+    address:
+      - host: dataguard01.netz.local
+        port: 1521
+
+  ACTIO_STBY:
+    connect:
+      service_name: ACTIO
+    address:
+      - host: dataguard02.mathops.info
+        port: 1521
+
+# TNSNames Installation List
+tnsnames_installed:
+  - tnsname: ACTIO
+    home: db193-si-ee
+    state: present
+
+  - tnsname: ACTIO_STBY
+    home: db193-si-ee
+    state: present

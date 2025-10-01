@@ -20,7 +20,7 @@
       pip:
         name: proxmoxer
         state: present
-        
+
     - name: "📊 Zeige gefilterte VMs an"
       debug:
         msg: |
@@ -172,6 +172,7 @@
       loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
+      when: run_on_awx == false
 
     - name: "🧹 Alte DNS-Namen aus known_hosts entfernen"
       known_hosts:
@@ -181,6 +182,7 @@
       loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
+      when: run_on_awx == false
 
     - name: "🚀 VMs starten (optional)"
       community.proxmox.proxmox_kvm:
@@ -207,7 +209,7 @@
       loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
-      when: true  # Neue SSH-Keys automatisch hinzufügen
+      when: run_on_awx == false # Neue SSH-Keys automatisch hinzufügen
 
     - name: "🔐 Neue SSH-Keys zu known_hosts hinzufügen (DNS)"
       shell: |
@@ -215,7 +217,7 @@
       loop: "{{ filtered_vms }}"
       delegate_to: localhost
       ignore_errors: true
-      when: true  # Neue SSH-Keys für DNS-Namen automatisch hinzufügen
+      when: run_on_awx == false # Neue SSH-Keys für DNS-Namen automatisch hinzufügen
 
     - name: Warte bis cloud-init beendet ist
       command: cloud-init status --wait

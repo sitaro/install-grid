@@ -23,6 +23,9 @@ vm_filter_by_names: []
 # Option 3: Alle VMs bearbeiten (setze auf true um Filter zu ignorieren)
 process_all_vms: false
 
+# manche Task dürfen auf AWX nicht laufen
+run_on_awx: false
+
 # 🌐 DNS-Konfiguration
 domain_name: "mathops.info"
 
