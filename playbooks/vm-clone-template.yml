@@ -16,6 +16,11 @@
       }}
 
   tasks:
+    - name: Install proxmoxer
+      pip:
+        name: proxmoxer
+        state: present
+        
     - name: "📊 Zeige gefilterte VMs an"
       debug:
         msg: |
