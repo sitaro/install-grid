@@ -17,7 +17,7 @@ delete_vms: true
 
 # 🎯 Filter für VMs die bearbeitet werden sollen
 # Option 1: Nach Tags filtern (z.B. ["oracle", "dataguard"])
-vm_filter_by_tags: ["dataguard"]
+vm_filter_by_tags: ["oracle"]
 # Option 2: Nach Namen filtern (z.B. ["oracle01", "dataguard02"])
 vm_filter_by_names: []
 # Option 3: Alle VMs bearbeiten (setze auf true um Filter zu ignorieren)

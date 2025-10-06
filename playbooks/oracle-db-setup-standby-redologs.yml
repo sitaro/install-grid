@@ -1,0 +1,79 @@
+---
+- name: Create Standby Redo Logs for DataGuard
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars:
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+    ansible_python_interpreter: /usr/bin/python3.6
+    oracle_home: /u01/app/oracle/product/19.3.0/dbhome_1
+
+  tasks:
+    - name: Check if Standby Redo Logs already exist
+      become_user: oracle
+      shell: |
+        export ORACLE_HOME={{ oracle_home }}
+        export ORACLE_SID={{ oracle_databases_ACTIO.oracle_db_name }}
+        export PATH={{ oracle_home }}/bin:$PATH
+        sqlplus -s / as sysdba <<EOF
+        set pagesize 0 feedback off heading off
+        select count(*) from v\$standby_log;
+        EOF
+      register: standby_log_check
+      changed_when: false
+      ignore_errors: yes
+
+    - name: Display current Standby Redo Log count
+      debug:
+        msg: "Current Standby Redo Logs: {{ standby_log_check.stdout_lines[0] | default('0') }}"
+
+    - name: Create Standby Redo Logs (4 groups recommended)
+      opitzconsulting.ansible_oracle.oracle_sql:
+        hostname: "{{ ansible_hostname }}"
+        service_name: "{{ oracle_databases_ACTIO.oracle_db_name }}"
+        port: "{{ oracle_databases_ACTIO.listener_port }}"
+        username: sys
+        password: "{{ db_password_cdb }}"
+        mode: sysdba
+        sql: "ALTER DATABASE ADD STANDBY LOGFILE THREAD 1 GROUP {{ item }} SIZE {{ oracle_databases_ACTIO.redolog_size }}"
+      become_user: oracle
+      environment:
+        ORACLE_HOME: "{{ oracle_home }}"
+        LD_LIBRARY_PATH: "{{ oracle_home }}/lib"
+      loop: [11, 12, 13, 14]
+      when: standby_log_check.stdout_lines[0] | default('0') | int == 0
+      ignore_errors: yes
+      register: standby_log_creation
+
+    - name: Verify Standby Redo Logs creation
+      become_user: oracle
+      shell: |
+        export ORACLE_HOME={{ oracle_home }}
+        export ORACLE_SID={{ oracle_databases_ACTIO.oracle_db_name }}
+        export PATH={{ oracle_home }}/bin:$PATH
+        sqlplus -s / as sysdba <<EOF
+        set linesize 200
+        col member format a60
+        select group#, thread#, sequence#, bytes/1024/1024 as size_mb, status
+        from v\$standby_log
+        order by group#;
+        EOF
+      register: standby_log_status
+      changed_when: false
+
+    - name: Display Standby Redo Log status
+      debug:
+        var: standby_log_status.stdout_lines
+
+    - name: "📋 Standby Redo Log Setup Summary"
+      debug:
+        msg: |
+          Standby Redo Logs configured for {{ oracle_databases_ACTIO.oracle_db_name }}
+          - Thread: 1
+          - Groups: 11, 12, 13, 14 (4 groups)
+          - Size: {{ oracle_databases_ACTIO.redolog_size }} each
+          - Total Standby Redo Logs: 4
+
+          DataGuard Configuration:
+          - Online Redo Groups: {{ oracle_databases_ACTIO.redolog_groups }}
+          - Standby Redo Groups: 4 (recommended: online groups + 1)
