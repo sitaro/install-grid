@@ -1,0 +1,67 @@
+---
+# Oracle Database 19c Configuration für DataGuard
+
+# Oracle Installation Settings
+oracle_install_version_db: 19.3.0.0
+oracle_edition: EE
+oracle_install_option_db: INSTALL_DB_SWONLY
+oracle_database_type: SI
+
+# Oracle Home Settings
+oracle_home_db: "/u01/app/oracle/product/19.3.0/dbhome_1"
+oracle_base: "/u01/app/oracle"
+
+# Oracle User Settings
+oracle_user: oracle
+oracle_group: oinstall
+oracle_dba_group: dba
+
+# Database Configuration (empty for software-only installation)
+oracle_databases: []
+
+# Additional Oracle Settings for software installation
+oracle_databases_processes_max: 300
+oracle_databases_processes_sum: 300
+
+# Listener Configuration is now defined in listener.yml
+
+# Software and Patch Source 
+oracle_sw_copy: true
+oracle_sw_unpack: true
+oracle_stage: /u01/stage
+oracle_stage_remote: /u01/stage
+oracle_patch_stage: /u01/stage/patches
+oracle_stage_patches: /u01/stage/patches
+
+# Profile Settings - enable ocenv installation
+configure_oracle_dotprofile_db: true
+deploy_ocenv: true
+ocenv_bashrc_init: true
+
+# Oracle DB Homes Configuration
+db_homes_config:
+  db193-si-ee:
+    oracle_home: "/u01/app/oracle/product/19.3.0/dbhome_1"
+    imagename: "V982063-01.zip"
+    version: 19.3.0.0
+    edition: EE
+    state: present
+    opatch_minversion: 12.2.0.1.36
+    opatch_update: true
+    opatch:
+      - patchid: 37960098
+        patchversion: 19.25.0.0.241015
+        filename: p37960098_190000_Linux-x86-64.zip
+        state: present
+
+db_homes_installed:
+  - home: db193-si-ee
+    state: present
+    apply_patches: true
+
+# Oracle SW Patches - required for automatic staging
+oracle_sw_patches:
+  - filename: p37960098_190000_Linux-x86-64.zip
+    patchid: 37960098
+    version: 19.3.0.0
+    description: Database Release Update 19.25.0.0.241015

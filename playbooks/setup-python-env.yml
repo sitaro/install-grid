@@ -1,0 +1,28 @@
+---
+- name: Setup Python Virtual Environment for Ansible
+  hosts: oracle_nodes
+  become: yes
+  gather_facts: yes
+
+  tasks:
+    - name: "📦 Install required system packages"
+      dnf:
+        name:
+          - python3-dnf
+          - python3-libdnf
+          - python3-pip
+          - python3-venv
+        state: present
+
+    - name: "🐍 Create Python virtual environment with system site packages"
+      command: python3 -m venv --system-site-packages /opt/ansible-venv
+      args:
+        creates: /opt/ansible-venv/bin/python
+
+    - name: "📋 Virtual Environment Summary"
+      debug:
+        msg: |
+          Python Virtual Environment Setup completed for {{ ansible_hostname }}
+          - Virtual environment created at /opt/ansible-venv
+          - System site packages available (including DNF modules)
+          - Ready for Oracle automation tasks

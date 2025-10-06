@@ -1,0 +1,103 @@
+---
+- name: Oracle Database Setup - DataGuard01 ACTIO Database
+  hosts: all
+  become: yes
+  gather_facts: yes
+  vars:
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+    # Oracle Database Configuration from host_vars/dataguard01/database.yml
+    oracle_databases:
+      - "{{ oracle_databases_ACTIO }}"
+    ansible_python_interpreter: /usr/bin/python3.6
+    # Listener configuration required by oradb_manage_db role
+    # listener_installed:
+    #   - listener_name: LISTENER
+    #     listener_port: 1521
+    #     home: db193-si-ee
+    #     state: present
+    # oracle_listeners_config:
+    #   LISTENER:
+    #     home: db193-si-ee
+    #     listener_port: 1521
+    #     state: present
+
+  pre_tasks:
+    - name: Check if cx_Oracle is installed
+      shell: python3 -c "import cx_Oracle" 2>/dev/null
+      register: cx_oracle_check
+      ignore_errors: true
+      changed_when: false
+
+    - name: Install cx_Oracle Python module
+      shell: |
+        export ORACLE_HOME=/u01/app/oracle/product/19.3.0/dbhome_1
+        export LD_LIBRARY_PATH=$ORACLE_HOME/lib:$LD_LIBRARY_PATH
+        pip3 install cx_Oracle
+      when: cx_oracle_check.rc != 0
+      ignore_errors: true
+
+    - name: Ensure /u02 filesystem exists
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: oracle
+        group: oinstall
+        mode: '0755'
+      loop:
+        - /u02
+        - /u02/oradata
+        - /u02/fra
+
+    - name: Check Oracle Home installation
+      stat:
+        path: /u01/app/oracle/product/19.3.0/dbhome_1/bin/sqlplus
+      register: oracle_home_check
+
+    - name: Verify Oracle user exists
+      user:
+        name: oracle
+        state: present
+      check_mode: yes
+      register: oracle_user_check
+
+    - name: Fail if Oracle prerequisites are not met
+      fail:
+        msg: "Oracle prerequisites not met. Please run oracle-os-setup.yml first."
+      when:
+        - not oracle_home_check.stat.exists or oracle_user_check.changed
+
+  roles:
+    - role: opitzconsulting.ansible_oracle.oradb_manage_db
+      when: oracle_databases is defined
+
+  post_tasks:
+    - name: "📋 Database Setup Summary"
+      debug:
+        msg: |
+          Oracle Database ACTIO setup completed on {{ ansible_hostname }}
+          - Database Name: ACTIO
+          - Database Type: Single Instance (SI)
+          - Container Database: Yes
+          - Storage Type: Filesystem (FS)
+          - Data Files: /u02/oradata
+          - Recovery Files: /u02/fra
+          - Listener Port: 1521
+          - PDB: HALLE configured
+
+    - name: Verify database status
+      become_user: oracle
+      shell: |
+        export ORACLE_HOME=/u01/app/oracle/product/19.3.0/dbhome_1
+        export ORACLE_SID=ACTIO
+        export PATH=$ORACLE_HOME/bin:$PATH
+        sqlplus -s / as sysdba <<EOF
+        set pagesize 0
+        select status from v\$instance;
+        EOF
+      register: db_status
+      ignore_errors: yes
+
+    - name: Display database status
+      debug:
+        msg: "Database Status: {{ db_status.stdout_lines[0] | default('UNKNOWN') }}"
+      when: db_status.stdout_lines is defined

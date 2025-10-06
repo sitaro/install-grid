@@ -1,0 +1,9 @@
+---
+- name: Oracle Grid Infrastructure / Restart Installation & ASM Configuration
+  hosts: all
+  become: true
+  any_errors_fatal: true
+  gather_facts: true
+  roles:
+    - opitzconsulting.ansible_oracle.oraswgi_install
+    - opitzconsulting.ansible_oracle.oraasm_manage_diskgroups

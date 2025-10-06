@@ -1,0 +1,48 @@
+---
+# ASM Disk Groups Configuration for Oracle Restart
+
+# Device persistence method
+device_persistence: asmlib
+oracle_asm_disk_string: /dev/oracleasm/disks/*
+oracle_asm_init_dg: crs
+
+# ASM Diskgroups for Oracle Restart
+asm_diskgroups:
+  # CRS Diskgroup - required for Oracle Restart
+  - diskgroup: crs
+    state: present
+    properties:
+      - {redundancy: external, ausize: 4}
+    attributes:
+      - {name: compatible.rdbms, value: 11.2.0.4.0}
+      - {name: compatible.asm, value: "19.0.0.0.0"}
+    disk:
+      - {device: /dev/sdc, asmlabel: crs01}
+
+  # DATA Diskgroup for database files
+  - diskgroup: data
+    state: present
+    properties:
+      - {redundancy: external, ausize: 4}
+    attributes:
+      - {name: compatible.rdbms, value: 11.2.0.4.0}
+      - {name: compatible.asm, value: "19.0.0.0.0"}
+    disk:
+      - {device: /dev/sdd, asmlabel: data01}
+      - {device: /dev/sde, asmlabel: data02}
+      - {device: /dev/sdf, asmlabel: data03}
+      - {device: /dev/sdg, asmlabel: data04}
+
+  # FRA Diskgroup for fast recovery area
+  - diskgroup: fra
+    state: present
+    properties:
+      - {redundancy: external, ausize: 4}
+    attributes:
+      - {name: compatible.rdbms, value: 11.2.0.4.0}
+      - {name: compatible.asm, value: "19.0.0.0.0"}
+    disk:
+      - {device: /dev/sdh, asmlabel: fra01}
+      - {device: /dev/sdi, asmlabel: fra02}
+      - {device: /dev/sdj, asmlabel: fra03}
+      
