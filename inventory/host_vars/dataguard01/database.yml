@@ -20,8 +20,8 @@ oracle_databases_ACTIO:
   listener_port: &cdb_listener_port 1521
   # *local_listener is used in initparam as an achor
   local_listener: &local_listener LISTENER
-  archivelog: false
-  flashback: false
+  archivelog: true
+  flashback: true
   force_logging: true
   state: present
   oradb_facts_ignore_unreachable: true
@@ -63,6 +63,10 @@ oracle_databases_ACTIO:
     - {name: db_create_online_log_dest_1, value: '/u02/oradata', scope: both, state: present}
     # file_dest_size in bytes in 12.1.0.2 due to bug in DBCA
     - {name: db_recovery_file_dest_size, value: '10G', scope: both, state: present, dbca: false}
+    - {name: standby_file_management, value: 'AUTO', scope: both, state: present, dbca: false}
+    - {name: db_unique_name, value: 'ACTIO', scope: both, state: present, dbca: false}
+    - {name: fal_server, value: 'ACTIO_STBY_DB', scope: both, state: present, dbca: false}
+    - {name: fal_client, value: 'ACTIO_DB', scope: both, state: present, dbca: false}
 
   profiles:
     - name: DEFAULT

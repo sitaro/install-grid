@@ -4,26 +4,26 @@
 
 # TNSNames Dictionary Configuration
 oracle_tnsnames_config:
-  ACTIO:
+  ACTIO_DB:
     connect:
       service_name: ACTIO
     address:
-      - host: dataguard01.netz.local
+      - host: dataguard01.mathops.info
         port: 1521
 
-  ACTIO_STBY:
+  ACTIO_STBY_DB:
     connect:
-      service_name: ACTIO
+      service_name: ACTIO_STBY
     address:
       - host: dataguard02.mathops.info
         port: 1521
 
 # TNSNames Installation List
 tnsnames_installed:
-  - tnsname: ACTIO
+  - tnsname: ACTIO_DB
     home: db193-si-ee
     state: present
 
-  - tnsname: ACTIO_STBY
+  - tnsname: ACTIO_STBY_DB
     home: db193-si-ee
     state: present

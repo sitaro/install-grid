@@ -36,7 +36,7 @@
         targetcli /iscsi/{{ iscsi_target_iqn }}/tpg1/acls create {{ iscsi_initiator_names[item] }}
         targetcli saveconfig
       delegate_to: "{{ iscsi_target_server }}"
-      loop: "{{ groups['dataguard'] }}"
+      loop: "{{ groups['oracle'] }}"
       become: yes
       ignore_errors: yes
 

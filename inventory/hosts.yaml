@@ -47,11 +47,11 @@ all:
           oracle_node_role: node3
           oracle_instance_name: oracle3
           ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
-        oracle04:
-          ansible_host: 192.168.30.82
-          oracle_node_role: node4
-          oracle_instance_name: oracle4
-          ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
+        # oracle04:
+        #   ansible_host: 192.168.30.82
+        #   oracle_node_role: node4
+        #   oracle_instance_name: oracle4
+        #   ansible_eth1: {"ipv4": {"address": "127.0.0.1", "network": "127.0.0.0"}}
 
     restart:
       hosts:
